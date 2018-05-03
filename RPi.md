@@ -91,7 +91,7 @@ EXTRA_IMAGE_FEATURES = "debug-tweaks"
 IMAGE_INSTALL_append = " wpewebkit wpebackend-fdo dyz"
 ```
 * Note: the line for debug-tweaks is optional, but it makes testing easier (e.g.: enables ssh access for root without password)
-
+* Note: if you have a raspberrypi2 simply set raspberrypi2 instead of raspberrypi3 in the `MACHINE` line.
 ### Build the image
 
 Finally you are ready to build an image with weston and WPE for the rpi3, to achieve that simply run

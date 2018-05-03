@@ -1,0 +1,114 @@
+
+# Building an image with WPE for the RPi
+
+To build WPE for the RPi there are two alternatives:
+
+1. Use proprietary Broadcom OpenGL drivers (`userland` drivers) and `wpebackend-rdk/rpi-dispmanx`
+   * Benefits: currently (as of time of writing this) it has better performance than the VC4 alternative and allows to run WPE full-screen.
+2. Use upstream Mesa `VC4` driver with wayland (weston) and `wpebackend-fdo`.
+   * Benefits: you get a fully open source stack and you also get to test the graphic architecture the project is currently pushing for (next-gen graphics: wpebackend-fdo)
+
+**NOTE**: This wiki page currently only documents how to test with wpebackend-fdo and open source Mesa VC4 driver.
+
+## Building an image with Mesa VC4 driver, weston and wpebackend-fdo
+
+### Get the sources for your yocto build environment
+
+The first thing is to get the [poky](https://git.yoctoproject.org/cgit/cgit.cgi/poky/), [meta-openembedded](http://cgit.openembedded.org/meta-openembedded) and [meta-rapsberrypi](http://git.yoctoproject.org/cgit/cgit.cgi/meta-raspberrypi) layers.
+In this example I'm using _rocko_ as version because is the [last stable available as of time of writing this](https://wiki.yoctoproject.org/wiki/Releases).
+
+```
+mkdir ${HOME}/yocto-rpi3-wpe
+cd ${HOME}/yocto-rpi3-wpe
+git clone https://git.yoctoproject.org/git/poky -b rocko
+git clone http://git.openembedded.org/meta-openembedded -b rocko
+git clone https://git.yoctoproject.org/git/meta-raspberrypi -b rocko
+git clone https://github.com/Igalia/meta-webkit -b fdo-test
+```
+
+### Initialize the yocto build environment
+
+Now we should initialization the build environment and do the initial configuration of the build
+```
+cd ${HOME}/yocto-rpi3-wpe
+source poky/oe-init-build-env build
+```
+
+### Configure the list of layers.
+
+Now edit the file `conf/bblayers.conf` and add to it (inside the `BBLAYERS` variable) the paths (full path) to the directories containing `meta-openembedded/meta-oe`, `meta-openembedded/meta-python`, `meta-raspberrypi` and `meta-webkit`
+
+Example. Initially I had:
+```
+$ cat conf/bblayers.conf 
+```
+```
+# POKY_BBLAYERS_CONF_VERSION is increased each time build/conf/bblayers.conf
+# changes incompatibly
+POKY_BBLAYERS_CONF_VERSION = "2"
+
+BBPATH = "${TOPDIR}"
+BBFILES ?= ""
+
+BBLAYERS ?= " \
+  /home/igalia/clopez/yocto-rpi3-wpe/poky/meta \
+  /home/igalia/clopez/yocto-rpi3-wpe/poky/meta-poky \
+  /home/igalia/clopez/yocto-rpi3-wpe/meta-yocto-bsp \
+  "
+```
+
+After editing I should have:
+
+```
+$ cat conf/bblayers.conf 
+```
+```
+# POKY_BBLAYERS_CONF_VERSION is increased each time build/conf/bblayers.conf
+# changes incompatibly
+POKY_BBLAYERS_CONF_VERSION = "2"
+
+BBPATH = "${TOPDIR}"
+BBFILES ?= ""
+
+BBLAYERS ?= " \
+  /home/igalia/clopez/yocto-rpi3-wpe/poky/meta \
+  /home/igalia/clopez/yocto-rpi3-wpe/poky/meta-poky \
+  /home/igalia/clopez/yocto-rpi3-wpe/meta-yocto-bsp \
+  /home/igalia/clopez/yocto-rpi3-wpe/meta-openembedded/meta-oe \
+  /home/igalia/clopez/yocto-rpi3-wpe/meta-openembedded/meta-python \
+  /home/igalia/clopez/yocto-rpi3-wpe/meta-raspberrypi \
+  /home/igalia/clopez/yocto-rpi3-wpe/meta-webkit \
+  "
+```
+
+### Configure the build.
+
+Now edit the file `conf/local.conf` and add this lines at the bottom:
+```
+MACHINE = "raspberrypi3"
+MACHINE_FEATURES_append = " vc4graphics"
+EXTRA_IMAGE_FEATURES = "debug-tweaks"
+IMAGE_INSTALL_append = " wpewebkit wpebackend-fdo dyz"
+```
+* Note: the line for debug-tweaks is optional, but it makes testing easier (e.g.: enables ssh access for root without password)
+
+### Build the image
+
+Finally you are ready to build an image with weston and WPE for the rpi3, to achieve that simply run
+```
+bitbake core-image-weston
+```
+After it finish building you should be able to find the image inside the subdirectory tmp-glibc/deploy/images/raspberrypi3. Now simply write that raw with dd to a sdcard. If you preffer a GUI program, you can use [etcher](https://etcher.io/) to write the image instead of dd
+```
+dd if=tmp-glibc/deploy/images/raspberrypi3/core-image-weston-raspberrypi3.rpi-sdimg of=/dev/mmcblk0 bs=4k status=progress
+```
+
+### Boot the image.
+
+The image should boot and start a weston session. Be sure to connect the ethernet cable on the RPi to your LAN. As wireless doesn't work by default. Once it starts the weston session you should be able to open a weston terminal and run dyz from there.
+
+```
+dyz https://igalia.com
+```
+
+**TIP**: To test easier, you can ssh into the board IP from your PC as root and launch dyz from the ssh session. But for this to work you have to remember to export the `WAYLAND_DISPLAY` and `XDG_RUNTIME_DIR` environment variables. First open a weston terminal on the board, write down the values of this variables and then export the same values to this variables from the ssh terminal.

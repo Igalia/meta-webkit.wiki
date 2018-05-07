@@ -87,6 +87,9 @@ Now edit the file `conf/local.conf` and add this lines at the bottom:
 ```
 MACHINE = "raspberrypi3"
 MACHINE_FEATURES_append = " vc4graphics"
+GPU_MEM_256 = "128"
+GPU_MEM_512 = "196"
+GPU_MEM_1024 = "396"
 EXTRA_IMAGE_FEATURES = "debug-tweaks"
 IMAGE_INSTALL_append = " wpewebkit wpebackend-fdo dyz"
 ```

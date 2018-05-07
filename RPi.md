@@ -100,7 +100,7 @@ bitbake core-image-weston
 ```
 After it finish building you should be able to find the image inside the subdirectory tmp-glibc/deploy/images/raspberrypi3. Now simply write that raw with dd to a sdcard. If you preffer a GUI program, you can use [etcher](https://etcher.io/) to write the image instead of dd
 ```
-dd if=tmp-glibc/deploy/images/raspberrypi3/core-image-weston-raspberrypi3.rpi-sdimg of=/dev/mmcblk0 bs=4k status=progress
+dd if=tmp/deploy/images/raspberrypi3/core-image-weston-raspberrypi3.rpi-sdimg of=/dev/mmcblk0 bs=4k status=progress
 ```
 
 ### Boot the image.

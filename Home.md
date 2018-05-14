@@ -61,14 +61,14 @@ When creating an image with with WebkitGTK+, take into account:
   * Add the following lines to your conf/local.conf file (for building the X11 backend of WebKitGTK+) :
 
         DISTRO_FEATURES_append = " opengl x11"
-        IMAGE_INSTALL_append = " webkitgtk-bin"
-        PREFERRED_VERSION_webkitgtk = "2.20.1"
+        IMAGE_INSTALL_append = " webkitgtk-bin cog"
+        PACKAGECONFIG_pn-cog = "webkitgtk"
 
   * Then build the X11 image
 
         bitbake core-image-sato
 
-  * Run MiniBrowser (or another browser based on webkitgtk+) from an X terminal.
+  * Run `cog` (or MiniBrowser) from an X terminal.
 
 
 Note about the recipe of webkitgtk in oe-core

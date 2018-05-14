@@ -10,7 +10,7 @@ Refer to the board vendor's "_Getting started guide for Yocto_".
 
 After that, the next step is to add the path to meta-webkit to `conf/bblayers.conf` and proceed to select the stack (propietary vs opensource) and the wpebackend.
 
-To build WPE for the i.MX6 there are different possibilities:
+To build [[WPE]] for the i.MX6 there are different possibilities:
 
 1. Use proprietary Vivante OpenGL drivers. With this drivers we can use the following backends:
    - wpebackend-rdk/wayland (runs inside weston)

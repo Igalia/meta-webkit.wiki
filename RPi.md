@@ -1,3 +1,9 @@
+# Introduction
+This wiki page documents how to build an image with WPE for the Raspberry Pi (model 3 or 2)
+
+Please be sure to first read the [[WPE]] introduction page that gives an overview of the launchers and wpebackends available.
+
+
 # Building an image with WPE for the RPi
 
 To build WPE for the RPi there are two alternatives:

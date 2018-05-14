@@ -1,4 +1,3 @@
-
 # Building an image with WPE for the RPi
 
 To build WPE for the RPi there are two alternatives:

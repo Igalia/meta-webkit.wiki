@@ -11,6 +11,7 @@ To build WPE for the i.MX6 there are different alternatives:
    - wpebackend-rdk/wayland (runs inside weston)
    - wpebackend-fdo         (runs inside weston)
 
+
 Performance will vary depending on the stack chosen (propietary vs opensource) as well depending on the wpebackend chosen.
 
 # Enabling accelerated video decoding

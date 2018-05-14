@@ -13,3 +13,19 @@ To build WPE for the i.MX6 there are different alternatives:
 
 Performance will vary depending on the stack chosen (propietary vs opensource) as well depending on the wpebackend chosen.
 
+# Enabling accelerated video decoding
+
+The i.MX6 hardware includes a VPU (Video Processing Unit) that is capable of decoding H.264 accelerated via hardware. To leverage this with WPE we need the following:
+
+ 1. Yocto version should be rocko or newer (this is because we need gstreamer-1.12 or superior)
+ 2. Ensure the gl plugin of gstreamer-plugins-bad is being built. It should build by default if you add this to `conf/local.conf`
+```
+DISTRO_FEATURES_append = " opengl wayland"
+```
+ 3. Ensure the packageconfig gstreamer_gl is enabled on WPE (this is the default)
+ 4. Install the gstreamer-imx plugins into the image. You can do this by adding to `conf/local.conf`
+```
+IMAGE_INSTALL_append = " gstreamer1.0-plugins-imx  gstreamer1.0-plugins-imx-meta"
+```
+
+**Note**: The instructions above have been only tested with the proprietary stack (Vivante). In theory it should be also possible to enable accelerated hardware decoding using the open source stack by leveraging the gstreamer v4l2 plugin and the kernel CODA driver. The steps for that should be pretty much the same, but installing the v4l2 gstreamer plugin instead of the gstreamer1.0-plugins-imx one.

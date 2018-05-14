@@ -80,6 +80,6 @@ To select the window size export this environment variables before executing the
           export WPE_INIT_VIEW_WIDTH=1280
           export WPE_INIT_VIEW_HEIGHT=720
           ```
-3. **wpebackend-mesa**: Backend for WPE for GPUs that work with Mesa drivers and GBM. It is useful for Intel or AMD GPUs that can leverage libgbm support.
+3. **wpebackend-mesa**: Backend for WPE for GPUs that work with [Mesa drivers](https://www.mesa3d.org/) and [GBM](https://www.khronos.org/registry/EGL/extensions/MESA/EGL_MESA_platform_gbm.txt). It is useful for Intel or AMD GPUs that can leverage libgbm support.
     * Usage: select it by setting in `conf/local.conf` the line `PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-mesa"`
     * It also allows to run full-screen directly over the framebuffer via the DRM API. To do that simply stop weston ( `/etc/init.d/weston stop` ) and run the launcher directly from the text terminal or from ssh session.

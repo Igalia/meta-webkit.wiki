@@ -21,13 +21,31 @@ PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-rdk"
 PACKAGECONFIG_pn-wpebackend-rdk = "rpi"
 IMAGE_INSTALL_append = " cog"
 ```
+The selection of one backend or other depends on the launcher that will be used and the target hardware. On some hardware where multiple backends can be used, it can happen that a specific backend perform better than others. 
 
 This is a summary of the current available options for the wpebackend selection.
 
-1. **wpebackend-fdo**: WPE's backend based on a freedesktop.org stack where the view backend is implemented on the launcher.
+1. **wpebackend-fdo**: WPE's backend based on a freedesktop.org stack where the view backend is implemented on the launcher. It is the backend that is receiving more attention from the WPE project upstream. But depending on your hardware it may still not perform as good as the other backends.
+    * Usage: select it by setting in `conf/local.conf` the line `PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-fdo"`
 
-2. **wpebackend-rdk**: Collection of backends for WPE with specific support for embedded devices used on the RDK. To select which one of the backends its enabled, there are different `PACKAGECONFIG` options inside the recipe.
-
-3. **wpebackend-mesa**: Backend for WPE for GPUs that work with Mesa drivers and GBM.
-
-The selection of one backend or other depends on the launcher that will be used and the target hardware. On some hardware where multiple backends can be used, it can happen that a specific backend perform better than others. 
+2. **wpebackend-rdk**: Collection of backends for WPE with specific support for embedded devices used on the RDK. To select which one of the backends its enabled, there are different `PACKAGECONFIG` options inside the recipe. 
+    * Usage: select it by setting in `conf/local.conf` the line `PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-rdk"` and then select a sub-backend by enabling the packageconfig option. The following 3 ones are relevant backends inside:
+        * `PACKAGECONFIG_pn-wpebackend-rdk = "wayland"` : Renders directly to a wayland surface (e.g: runs inside weston). It doesn't enable proper buffer sharing buffers between the UIProcess and the Webprocess. To select the window size export this environment variables before executing the launcher.
+          ```
+          export WPE_INIT_VIEW_WIDTH=1280
+          export WPE_INIT_VIEW_HEIGHT=720
+          ```
+        * `PACKAGECONFIG_pn-wpebackend-rdk = "rpi"` : Renders full-screen directly to the RPi framebuffer with the propietary drivers (Broadcom userland). To enable mouse or touch support export this environment variable before executing the launcher
+          ```
+          export WPE_BCMRPI_TOUCH=1
+          export WPE_BCMRPI_CURSOR=1
+          ```
+        * `PACKAGECONFIG_pn-wpebackend-rdk = "imx6"` : Renders full-screen directly to the i.MX6 framebuffer with the propietary drivers (Vivante).
+To select the window size export this environment variables before executing the launcher:
+          ```
+          export WPE_INIT_VIEW_WIDTH=1280
+          export WPE_INIT_VIEW_HEIGHT=720
+          ```
+3. **wpebackend-mesa**: Backend for WPE for GPUs that work with Mesa drivers and GBM. It is useful for Intel or AMD GPUs that can leverage libgbm support.
+    * Usage: select it by setting in `conf/local.conf` the line `PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-mesa"`
+    * It also allows to run full-screen directly over the framebuffer via the DRM API. To do that simply stop weston ( `/etc/init.d/weston stop` ) and run the launcher directly from the text terminal or from ssh session.

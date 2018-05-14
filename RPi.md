@@ -158,7 +158,7 @@ In case you are testing with a weston/wayland based image, for this to work you 
 
 The RPi GPU is capable of decoding H.264 via hardware. To leverage this with WPE we need the following:
 
- 1. Ensure the version of gstreamer being used is 1.10 or newer. You may need to update your Yocto version if you have an older version. Yocto version rocko ships 1.12, so it is new enough already.
+ 1. Ensure the version of GStreamer being used is 1.10 or newer. You may need to update your Yocto version if you have an older version. Yocto version rocko ships 1.12, so it is new enough already.
  2. Ensure the gl plugin of gstreamer-plugins-bad is being built. It should build by default if you add this to `conf/local.conf`
 ```
 DISTRO_FEATURES_append = " opengl wayland"

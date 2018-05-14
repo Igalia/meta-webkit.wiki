@@ -29,3 +29,5 @@ This is a summary of the current available options for the wpebackend selection.
 2. **wpebackend-rdk**: Collection of backends for WPE with specific support for embedded devices used on the RDK. To select which one of the backends its enabled, there are different `PACKAGECONFIG` options inside the recipe.
 
 3. **wpebackend-mesa**: Backend for WPE for GPUs that work with Mesa drivers and GBM.
+
+The selection of one backend or other depends on the launcher that will be used and the target hardware. On some hardware where multiple backends can be used, it can happen that a specific backend perform better than others. 

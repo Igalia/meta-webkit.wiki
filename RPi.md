@@ -7,9 +7,9 @@ To build WPE for the RPi there are two alternatives:
 2. Use upstream Mesa `VC4` driver with wayland (weston) and `wpebackend-fdo`.
    * Benefits: you get a fully open source stack and you also get to test the graphic architecture the project is currently pushing for (next-gen graphics: wpebackend-fdo)
 
-**NOTE**: This wiki page currently only documents how to test with wpebackend-fdo and open source Mesa VC4 driver.
+**NOTE**: This wiki page documents both options.
 
-## Building an image with Mesa VC4 driver, weston and wpebackend-fdo
+## Common steps: setup the Yocto build environment
 
 ### Get the sources for your yocto build environment
 
@@ -80,9 +80,28 @@ BBLAYERS ?= " \
   "
 ```
 
-### Configure the build.
+## Configure the build.
 
-Now edit the file `conf/local.conf` and add this lines at the bottom:
+### Option 1) Building an image with proprietary Broadcom OpenGL drivers (`userland` drivers) and `wpebackend-rdk/rpi-dispmanx`
+
+Edit the file `conf/local.conf` and add this lines at the bottom:
+```
+MACHINE = "raspberrypi3"
+GPU_MEM_256 = "128"
+GPU_MEM_512 = "196"
+GPU_MEM_1024 = "396"
+EXTRA_IMAGE_FEATURES = "debug-tweaks"
+PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-rdk"
+PACKAGECONFIG_pn-wpebackend-rdk = "rpi"
+IMAGE_INSTALL_append = " wpewebkit cog"
+```
+* Note: the line for debug-tweaks is optional, but it makes testing easier (e.g.: enables ssh access for root without password)
+* Note: if you have a raspberrypi2 simply set raspberrypi2 instead of raspberrypi3 in the `MACHINE` line.
+
+
+### Option 2) Building an image with Mesa VC4 driver, weston and wpebackend-fdo
+
+Edit the file `conf/local.conf` and add this lines at the bottom:
 ```
 MACHINE = "raspberrypi3"
 MACHINE_FEATURES_append = " vc4graphics"
@@ -90,17 +109,35 @@ GPU_MEM_256 = "128"
 GPU_MEM_512 = "196"
 GPU_MEM_1024 = "396"
 EXTRA_IMAGE_FEATURES = "debug-tweaks"
-IMAGE_INSTALL_append = " wpewebkit wpebackend-fdo dyz"
+PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-fdo"
+IMAGE_INSTALL_append = " wpewebkit cog"
 ```
 * Note: the line for debug-tweaks is optional, but it makes testing easier (e.g.: enables ssh access for root without password)
 * Note: if you have a raspberrypi2 simply set raspberrypi2 instead of raspberrypi3 in the `MACHINE` line.
+* Note: if you want to test the dyz launcher as well, add dyz also the the list of packages to be installed on the image (after cog).
+
 ### Build the image
 
 Finally you are ready to build an image with weston and WPE for the rpi3, to achieve that simply run
+
+* Option 1) if using `wpebackend-rdk/rpi-dispmanx`
+```
+bitbake core-image-base
+```
+
+* Option 2) if using `wpebackend-fdo`
 ```
 bitbake core-image-weston
 ```
+
 After it finish building you should be able to find the image inside the subdirectory tmp-glibc/deploy/images/raspberrypi3. Now simply write that raw with dd to a sdcard. If you preffer a GUI program, you can use [etcher](https://etcher.io/) to write the image instead of dd
+
+* Option 1) if using `wpebackend-rdk/rpi-dispmanx`
+```
+dd if=tmp/deploy/images/raspberrypi3/core-image-base-raspberrypi3.rpi-sdimg of=/dev/mmcblk0 bs=4k status=progress
+```
+
+* Option 2) if using `wpebackend-fdo`
 ```
 dd if=tmp/deploy/images/raspberrypi3/core-image-weston-raspberrypi3.rpi-sdimg of=/dev/mmcblk0 bs=4k status=progress
 ```
@@ -110,7 +147,8 @@ dd if=tmp/deploy/images/raspberrypi3/core-image-weston-raspberrypi3.rpi-sdimg of
 The image should boot and start a weston session. Be sure to connect the ethernet cable on the RPi to your LAN. As wireless doesn't work by default. Once it starts the weston session you should be able to open a weston terminal and run dyz from there.
 
 ```
-dyz https://igalia.com
+cog https://igalia.com
 ```
 
-**TIP**: To test easier, you can ssh into the board IP from your PC as root and launch dyz from the ssh session. But for this to work you have to remember to export the `WAYLAND_DISPLAY` and `XDG_RUNTIME_DIR` environment variables. First open a weston terminal on the board, write down the values of this variables and then export the same values to this variables from the ssh terminal.
+**TIP**: To test easier, you can ssh into the board IP from your PC as root and launch cog from the ssh session.
+In case you are testing with a weston/wayland based image, for this to work you have to remember to export the `WAYLAND_DISPLAY` and `XDG_RUNTIME_DIR` environment variables. First open a weston terminal on the board, write down the values of this variables and then export the same values to this variables from the ssh terminal.

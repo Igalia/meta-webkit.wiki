@@ -1,8 +1,38 @@
+# WPE
+
+WPE (former WebKitForWayland) is a WebKit port intended to allow embedders to create simple and performant systems based on Web platform technologies. It is designed with hardware acceleration in mind, leveraging common 3D graphics APIs for best performance.
+
+You can find more information about WPE at:
+
+ * https://wpewebkit.org
+ * https://trac.webkit.org/wiki/WPE
+
 # Building an image with WPE
 
-To build an image WPE we need to select which launcher and which wpebackend we will use.
+The usual way to create an image with WPE is:
 
-## WPE launcher
+  * Add this layer to bblayers.conf
+  * Add the following to local.conf:
+
+        IMAGE_INSTALL_append = " wpewebkit cog"
+        PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-fdo"
+
+      **IMPORTANT**: With the lines above we are making a selection of the wpebackend that will be used (`wpebackend-fdo`) as well of the launcher (`cog`). Read below to have a better understanding of the backends and launchers available.
+
+  * Then build the target image, for example:
+
+        bitbake core-image-weston
+
+  * Run `cog` from a weston terminal.
+
+
+
+**NOTE**: If your target hardware is a Raspberry Pi or a board based on i.MX6 then check the extended documentation about WPE on this platforms on the links below:
+
+ * Documentation about the [[RPi]]
+ * Documentation about [[i.MX6]]
+
+## Selecting a WPE launcher.
 
 Currently this layer includes recipes for two launchers:
 
@@ -10,18 +40,22 @@ Currently this layer includes recipes for two launchers:
 
 2. [dyz](https://github.com/Igalia/dyz): dyz is a simple launcher for WPE port of WebKit. dyz is written in Lua and depends on LuaJIT. dyz depends on **wpebackend-fdo** (see below).
 
-## WPE Backends
+## Selecting a WPE backend.
 
-Currently this layer includes recipes for 3 wpebackends.
-In order to select which backend we want to use in the image we select one of this 3 as the `PREFERRED_PROVIDER_virtual/wpebackend` in `conf/local.conf` and then we enable any non-default packageconfig option for it if required.
+The WPE Backend is what integrates wpewebkit with the platform (provides a way to render to the screen and to receive input events). 
 
-For example, for using the backend that displays WPE full-screen on the RPi framebuffer we will add to conf/local.conf
+Currently this layer includes recipes for 3 wpebackend implementations.
+In order to select which backend we want to use in the image we select one of this 3 as the `PREFERRED_PROVIDER_virtual/wpebackend` in `conf/local.conf` and then we enable any non-default packageconfig option for it (if required).
+
+For example, for using the backend that displays WPE full-screen on the RPi framebuffer we will add to `conf/local.conf`
 ```
 PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-rdk"
 PACKAGECONFIG_pn-wpebackend-rdk = "rpi"
-IMAGE_INSTALL_append = " cog"
+IMAGE_INSTALL_append = " wpewebkit cog"
 ```
-The selection of one backend or other depends on the launcher that will be used and the target hardware. On some hardware where multiple backends can be used, it can happen that a specific backend perform better than others. 
+The selection of one backend or other depends on two things:
+1. The launcher that will be used (for example, with dyz its currently only possible to use wpebackend-fdo)
+2. The target hardware: On some hardware only a specific backend will work. On other hardware there are different backends that will work, but it can happen that a specific backend perform better than others. 
 
 This is a summary of the current available options for the wpebackend selection.
 

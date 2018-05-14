@@ -18,12 +18,12 @@ Performance will vary depending on the stack chosen (propietary vs opensource) a
 
 The i.MX6 hardware includes a VPU (Video Processing Unit) that is capable of decoding H.264 accelerated via hardware. To leverage this with WPE we need the following:
 
- 1. Yocto version should be rocko or newer (this is because we need gstreamer-1.12 or superior)
+ 1. Yocto version should be rocko or newer (this is because we need gstreamer-1.12 or superior. This version requirement is lower for other platforms, but for i.MX6 is 1.12)
  2. Ensure the gl plugin of gstreamer-plugins-bad is being built. It should build by default if you add this to `conf/local.conf`
 ```
 DISTRO_FEATURES_append = " opengl wayland"
 ```
- 3. Ensure the packageconfig gstreamer_gl is enabled on WPE (this is the default)
+ 3. Ensure the packageconfig `gst_gl` is enabled on WPE (this is the default)
  4. Install the gstreamer-imx plugins into the image. You can do this by adding to `conf/local.conf`
 ```
 IMAGE_INSTALL_append = " gstreamer1.0-plugins-imx  gstreamer1.0-plugins-imx-meta"

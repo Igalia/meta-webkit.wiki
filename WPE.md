@@ -59,7 +59,7 @@ The selection of one backend or other depends on two things:
 
 This is a summary of the current available options for the wpebackend selection.
 
-1. **wpebackend-fdo**: WPE's backend based on a [**F**ree**D**esktop.**O**rg](https://www.freedesktop.org/wiki/) stack where the view backend is implemented on the launcher. It is the backend that is receiving more attention from the WPE project upstream. But depending on your hardware it may still not perform as good as the other backends. It runs inside a wayland session (e.g.: run it from a weston terminal).
+1. **wpebackend-fdo**: WPE's backend based on a [**F**ree**D**esktop.**O**rg](https://www.freedesktop.org/wiki/) stack where the view backend is implemented on the launcher. It is the backend that is receiving more attention from the WPE project upstream. But depending on your hardware it may still not perform as good as the other backends. Currently the launchers supporting it (cog and dyz) do that requiring a wayland session (e.g.: run it from a weston terminal), but support for running directly from a frame-buffer (DRM/KMS) or from X11 may get implemented on the future. Contrary to other back-ends, the support for this is implemented on the launcher itself (e.g.: on cog or dyz)
     * Usage: select it by setting in `conf/local.conf` the line `PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-fdo"`
 
 2. **wpebackend-rdk**: Collection of backends for WPE with specific support for embedded devices used on [the RDK](https://rdkcentral.com/about-rdk/). To select which one of the backends its enabled, there are different `PACKAGECONFIG` options inside the recipe. 

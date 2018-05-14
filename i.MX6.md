@@ -16,6 +16,10 @@ To build WPE for the i.MX6 there are different alternatives:
    - wpebackend-rdk/wayland (runs inside weston)
    - wpebackend-fdo         (runs inside weston)
 
+* Note: To enable the Etnaviv stack add on `conf/local.conf`
+```
+MACHINEOVERRIDES .= ":use-mainline-bsp"
+```
 
 Performance will vary depending on the stack chosen (propietary vs opensource) as well depending on the wpebackend chosen.
 

@@ -163,7 +163,7 @@ The RPi GPU is capable of decoding H.264 via hardware. To leverage this with WPE
 ```
 DISTRO_FEATURES_append = " opengl wayland"
 ```
- 3. Ensure the packageconfig gst_gl is enabled on WPE (this is the default)
+ 3. Ensure the packageconfig `gst_gl` is enabled on WPE (this is the default)
  4. Install the gstreamer-omx plugins into the image. You can do this by adding to `conf/local.conf`
 ```
 IMAGE_INSTALL_append = " gstreamer1.0-omx"

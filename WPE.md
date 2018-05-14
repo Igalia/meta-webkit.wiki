@@ -62,7 +62,7 @@ This is a summary of the current available options for the wpebackend selection.
 1. **wpebackend-fdo**: WPE's backend based on a freedesktop.org stack where the view backend is implemented on the launcher. It is the backend that is receiving more attention from the WPE project upstream. But depending on your hardware it may still not perform as good as the other backends. It runs inside a wayland session (e.g.: run it from a weston terminal).
     * Usage: select it by setting in `conf/local.conf` the line `PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-fdo"`
 
-2. **wpebackend-rdk**: Collection of backends for WPE with specific support for embedded devices used on the RDK. To select which one of the backends its enabled, there are different `PACKAGECONFIG` options inside the recipe. 
+2. **wpebackend-rdk**: Collection of backends for WPE with specific support for embedded devices used on [the RDK](https://rdkcentral.com/about-rdk/). To select which one of the backends its enabled, there are different `PACKAGECONFIG` options inside the recipe. 
     * Usage: select it by setting in `conf/local.conf` the line `PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-rdk"` and then select a sub-backend by enabling the packageconfig option. The following 3 ones are relevant backends inside:
         * `PACKAGECONFIG_pn-wpebackend-rdk = "wayland"` : Renders directly to a wayland surface (e.g: runs inside weston). It doesn't enable proper buffer sharing buffers between the UIProcess and the Webprocess. To select the window size export this environment variables before executing the launcher.
           ```

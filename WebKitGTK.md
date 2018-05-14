@@ -39,7 +39,7 @@ The oe-core repository (since jethro release) already includes a recipe for WebK
 
 The purpose of this layer is:
 
-  * To ship a WPE recipe.
+  * To ship a [[WPE]] recipe.
   * To provide WebKit2GTK+ recipes newer or different than the ones included in oe-core.
     For example, people with releases older than jethro can use this layer for
     easily building WebKit2GTK+. And people using jethro can use this layer to get more

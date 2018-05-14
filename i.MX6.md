@@ -5,7 +5,12 @@ Please be sure to first read the [[WPE]] introduction page that gives an overvie
 
 # Building an image with WPE for an i.MX6 board.
 
-To build WPE for the i.MX6 there are different alternatives:
+The first step is to setup the Yocto build environment for your Freescale/NXP i.MX6 target hardware.
+Refer to the board vendor's "_Getting started guide for Yocto_".
+
+After that, the next step is to add the path to meta-webkit to `conf/bblayers.conf` and proceed to select the stack (propietary vs opensource) and the wpebackend.
+
+To build WPE for the i.MX6 there are different possibilities:
 
 1. Use proprietary Vivante OpenGL drivers. With this drivers we can use the following backends:
    - wpebackend-rdk/wayland (runs inside weston)
@@ -16,7 +21,7 @@ To build WPE for the i.MX6 there are different alternatives:
    - wpebackend-rdk/wayland (runs inside weston)
    - wpebackend-fdo         (runs inside weston)
 
-* Note: To enable the Etnaviv stack add on `conf/local.conf`
+* Note: To enable the open source Etnaviv stack add on `conf/local.conf`
 ```
 MACHINEOVERRIDES .= ":use-mainline-bsp"
 ```

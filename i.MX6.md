@@ -1,3 +1,8 @@
+# Introduction
+This wiki page documents how to build an image with WPE for a board based on i.MX6.
+
+Please be sure to first read the [[WPE]] introduction page that gives an overview of the launchers and wpebackends available.
+
 # Building an image with WPE for an i.MX6 board.
 
 To build WPE for the i.MX6 there are different alternatives:

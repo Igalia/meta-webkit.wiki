@@ -173,4 +173,5 @@ DISTRO_FEATURES_append = " opengl wayland"
  4. Install the gstreamer-omx plugins into the image. You can do this by adding to `conf/local.conf`
 ```
 IMAGE_INSTALL_append = " gstreamer1.0-omx"
+LICENSE_FLAGS_WHITELIST += "commercial"
 ```

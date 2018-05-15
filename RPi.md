@@ -155,6 +155,11 @@ The image should boot and start a weston session. Be sure to connect the etherne
 ```
 cog https://igalia.com
 ```
+* Note: if using the propietary Broadcom OpenGL drivers (`userland` drivers) and `wpebackend-rdk/rpi-dispmanx` then you need to export this two environment variables before running the launcher to have mouse and/or touchscreen support
+  ```
+  export WPE_BCMRPI_TOUCH=1
+  export WPE_BCMRPI_CURSOR=1
+  ```
 
 **TIP**: To test easier, you can ssh into the board IP from your PC as root and launch cog from the ssh session.
 In case you are testing with a weston/wayland based image, for this to work you have to remember to export the `WAYLAND_DISPLAY` and `XDG_RUNTIME_DIR` environment variables. First open a weston terminal on the board, write down the values of this variables and then export the same values to this variables from the ssh terminal.

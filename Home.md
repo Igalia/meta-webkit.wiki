@@ -27,6 +27,11 @@ Building an image with WebKitGTK+
 Check [[WebKitGTK]]
 
 
+Performance tips
+----------------
+
+Check [[PerformanceTips]]
+
 Further info
 ------------
 

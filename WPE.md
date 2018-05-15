@@ -83,3 +83,21 @@ To select the window size export this environment variables before executing the
 3. **wpebackend-mesa**: Backend for WPE for GPUs that work with [Mesa drivers](https://www.mesa3d.org/) and [GBM](https://www.khronos.org/registry/EGL/extensions/MESA/EGL_MESA_platform_gbm.txt). It is useful for Intel or AMD GPUs that can leverage libgbm support.
     * Usage: select it by setting in `conf/local.conf` the line `PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-mesa"`
     * It also allows to run full-screen directly over the framebuffer via the DRM API. To do that simply stop weston ( `/etc/init.d/weston stop` ) and run the launcher directly from the text terminal or from ssh session.
+
+
+## Tunning Weston repaint-window
+
+On some hardware and with some of backends that run over a wayland session, it may happen that the weston default  repaint window interval (7ms) is too low for WPE. That causes that WPE sometimes fails to deliver the frame in time for the vsync, causing a low frame-rate.
+
+To see if you are affected by this, you can open this page with WPE that is a simple benchmark of ```requestAnimationFrame()``` and check the value you get on your board: https://people.igalia.com/clopez/wkbug/fps-counter/raf_onload.html 
+
+
+* If you are getting a value lower than 60FPS, then an idea is try to modify the weston repaint-window value.
+To do that edit your weston.ini file (typically in `/etc/weston.ini`) and add something like this
+  ```
+  [core]
+  repaint-window=15
+  ```
+* After that, estart weston (or reboot the board).
+
+The value is in milliseconds. The best value should be something between 7 and 1000/60. Try with different values to check which one works better on your board.

@@ -28,7 +28,7 @@ cd ${HOME}/yocto-rpi3-wpe
 git clone https://git.yoctoproject.org/git/poky -b rocko
 git clone http://git.openembedded.org/meta-openembedded -b rocko
 git clone https://git.yoctoproject.org/git/meta-raspberrypi -b rocko
-git clone https://github.com/Igalia/meta-webkit -b fdo-test
+git clone https://github.com/Igalia/meta-webkit
 ```
 
 ### Initialize the yocto build environment

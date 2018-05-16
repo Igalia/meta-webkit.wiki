@@ -97,6 +97,7 @@ GPU_MEM_256 = "128"
 GPU_MEM_512 = "196"
 GPU_MEM_1024 = "396"
 EXTRA_IMAGE_FEATURES = "debug-tweaks"
+IMAGE_FEATURES_append = " ssh-server-dropbear hwcodecs"
 PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-rdk"
 PACKAGECONFIG_pn-wpebackend-rdk = "rpi"
 IMAGE_INSTALL_append = " wpewebkit cog"
@@ -115,6 +116,7 @@ GPU_MEM_256 = "128"
 GPU_MEM_512 = "196"
 GPU_MEM_1024 = "396"
 EXTRA_IMAGE_FEATURES = "debug-tweaks"
+IMAGE_FEATURES_append = " ssh-server-dropbear hwcodecs"
 PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-fdo"
 IMAGE_INSTALL_append = " wpewebkit cog"
 ```
@@ -179,7 +181,7 @@ DISTRO_FEATURES_append = " opengl wayland"
  5. Install the gstreamer-omx plugins into the image. You can do this by adding to `conf/local.conf`
 ```
 IMAGE_INSTALL_append = " gstreamer1.0-omx"
-LICENSE_FLAGS_WHITELIST += "commercial"
+LICENSE_FLAGS_WHITELIST_append = " commercial"
 ```
 
 

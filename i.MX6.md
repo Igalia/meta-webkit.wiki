@@ -28,6 +28,8 @@ MACHINEOVERRIDES .= ":use-mainline-bsp"
 
 Performance will vary depending on the stack chosen (propietary vs opensource) as well depending on the wpebackend chosen.
 
+* Users of i.MX6 interested in the open source stack may find [relevant information in this issue](https://github.com/Igalia/meta-webkit/issues/13) 
+
 # Enabling accelerated video decoding
 
 The i.MX6 hardware includes a VPU (Video Processing Unit) that is capable of decoding H.264 accelerated via hardware. To leverage this with WPE we need the following:

@@ -1,5 +1,5 @@
 # Introduction
-This wiki page documents how to build an image with WPE for the Wandboard
+This wiki page documents how to build an image with WPE for the [Wandboard](https://www.wandboard.org/)
 
 Please be sure to first read the [[WPE]] introduction page and [[i.MX6]] pages that gives an overview of the launchers and wpebackends available.
 

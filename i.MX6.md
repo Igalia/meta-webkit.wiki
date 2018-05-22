@@ -8,6 +8,8 @@ Please be sure to first read the [[WPE]] introduction page that gives an overvie
 The first step is to setup the Yocto build environment for your Freescale/NXP i.MX6 target hardware.
 Refer to the board vendor's "_Getting started guide for Yocto_".
 
+For example, check this guide that teaches how to build an image for the [[Wandboard]]
+
 After that, the next step is to add the path to meta-webkit to `conf/bblayers.conf` and proceed to select the stack (propietary vs opensource) and the wpebackend.
 
 To build [[WPE]] for the i.MX6 there are different possibilities:

@@ -8,7 +8,7 @@ Both WebKitGTK and WPE have a build option named `2dcanvas` on its packageconfig
 If enabled it will use the hardware GPU to accelerate the canvas. To enable it its also needed to enable the gl support on cairo. Example of how to enable it
 * Set on `conf/local.conf`
    ```
-   PACKAGECONFIG_append_pn-cairo = " glesv2"
+   PACKAGECONFIG_append_pn-cairo = " glesv2 egl"
    PACKAGECONFIG_append_pn-wpewebkit = " 2dcanvas"
    ```
   * Note: This only is useful if your app uses HTML5 canvas. And the performance varies greatly depending on the hardware and OpenGL drivers in use.

@@ -17,7 +17,7 @@ This layer depends on:
 For Yocto releases prior to thud we highly recommend users to add the meta-gstreamer1.0 layer to their distro:
 
     URI: https://github.com/OSSystems/meta-gstreamer1.0.git
-    branch: rocko
+    branch: rocko or sumo
     revision: HEAD
 
 Building an image with WPE

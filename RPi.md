@@ -159,6 +159,8 @@ The image should boot and start a weston session. Be sure to connect the etherne
 ```
 cog https://igalia.com
 ```
+* Note: if  using wpebackend-fdo, pass `--platform=fdo` while lauching cog.
+
 * Note: if using the propietary Broadcom OpenGL drivers (`userland` drivers) and `wpebackend-rdk/rpi-dispmanx` then you need to export this two environment variables before running the launcher to have mouse and/or touchscreen support
   ```
   export WPE_BCMRPI_TOUCH=1

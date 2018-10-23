@@ -19,15 +19,16 @@ To build WPE for the RPi there are two alternatives:
 
 ### Get the sources for your yocto build environment
 
-The first thing is to get the [poky](https://git.yoctoproject.org/cgit/cgit.cgi/poky/), [meta-openembedded](http://cgit.openembedded.org/meta-openembedded) and [meta-rapsberrypi](http://git.yoctoproject.org/cgit/cgit.cgi/meta-raspberrypi) layers.
-In this example I'm using _rocko_ as version because is the [last stable available as of time of writing this](https://wiki.yoctoproject.org/wiki/Releases).
+The first thing is to get the [poky](https://git.yoctoproject.org/cgit/cgit.cgi/poky/), [meta-openembedded](http://cgit.openembedded.org/meta-openembedded), [meta-gstreamer1.0](https://github.com/OSSystems/meta-gstreamer1.0.git) and [meta-rapsberrypi](http://git.yoctoproject.org/cgit/cgit.cgi/meta-raspberrypi) layers.
+In this example I'm using _sumo_ as version because is the [last stable available as of time of writing this](https://wiki.yoctoproject.org/wiki/Releases).
 
 ```
 mkdir ${HOME}/yocto-rpi3-wpe
 cd ${HOME}/yocto-rpi3-wpe
-git clone https://git.yoctoproject.org/git/poky -b rocko
-git clone http://git.openembedded.org/meta-openembedded -b rocko
-git clone https://git.yoctoproject.org/git/meta-raspberrypi -b rocko
+git clone https://git.yoctoproject.org/git/poky -b sumo
+git clone git://git.openembedded.org/meta-openembedded -b sumo
+git clone https://github.com/OSSystems/meta-gstreamer1.0 -b sumo
+git clone https://git.yoctoproject.org/git/meta-raspberrypi -b sumo
 git clone https://github.com/Igalia/meta-webkit
 ```
 
@@ -81,6 +82,7 @@ BBLAYERS ?= " \
   /home/igalia/clopez/yocto-rpi3-wpe/meta-yocto-bsp \
   /home/igalia/clopez/yocto-rpi3-wpe/meta-openembedded/meta-oe \
   /home/igalia/clopez/yocto-rpi3-wpe/meta-openembedded/meta-python \
+  /home/igalia/clopez/yocto-rpi3-wpe/meta-gstreamer1.0 \
   /home/igalia/clopez/yocto-rpi3-wpe/meta-raspberrypi \
   /home/igalia/clopez/yocto-rpi3-wpe/meta-webkit \
   "

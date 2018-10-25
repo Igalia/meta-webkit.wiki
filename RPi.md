@@ -188,5 +188,29 @@ IMAGE_INSTALL_append = " gstreamer1.0-omx"
 LICENSE_FLAGS_WHITELIST_append = " commercial"
 ```
 
-
 **Note**: The instructions above regarding accelerated video decoding have been only tested with the proprietary stack (userland). In theory it should be also possible to enable accelerated hardware decoding in the near future using the open source stack by leveraging the gstreamer v4l2 plugin. The steps for that should be pretty much the same, but installing the v4l2 gstreamer plugin instead of the gstreamer1.0-omx one. Watch https://github.com/anholt/linux/issues/13 for tracking video decode support in the opensource RPi vc4 stack.
+
+# Building an image with WebKitGTK+ for the RPi
+
+Currently the only supported way to compile WebKitGTK+ for the RPi is using Mesa `VC4` driver. The instructions are similar to building WPE, with the following `local.conf` to build with X11:
+
+```
+MACHINE = "raspberrypi3"
+MACHINE_FEATURES_append = " vc4graphics"
+GPU_MEM_256 = "128"
+GPU_MEM_512 = "196"
+GPU_MEM_1024 = "396"
+EXTRA_IMAGE_FEATURES = "debug-tweaks"
+IMAGE_FEATURES_append = " ssh-server-dropbear hwcodecs"
+DISTRO_FEATURES_append = " opengl x11"
+IMAGE_INSTALL_append = " webkitgtk-bin cog"
+PACKAGECONFIG_pn-cog = "webkitgtk"
+```
+
+Then, run
+
+```
+bitbake core-image-sato
+```
+
+**Note**: Use `DISTRO_FEATURES_append = " opengl wayland"` and run `bitbake core-image-weston` to build for Wayland instead.

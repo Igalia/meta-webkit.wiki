@@ -5,4 +5,4 @@ This repository uses [Gitlab CI](https://about.gitlab.com/product/continuous-int
 * A nightly test is executed every single night using the latests commited changes in `master` of [Wekbit on Github](https://github.com/WebKit/webkit)
 * You can see the current status: [Current status](https://gitlab.com/saavedra.pablo/meta-perf-browser/pipelines?scope=branches&page=1)
 * All the tests history is available: [Pipelines](https://gitlab.com/saavedra.pablo/meta-perf-browser/pipelines)
-* Finally, you can see the [charts](https://gitlab.com/saavedra.pablo/meta-perf-browser/pipelines/charts)
+* Finally, you a fancy evolution of the CI using the availables [Gitlab CI charts](https://gitlab.com/saavedra.pablo/meta-perf-browser/pipelines/charts)

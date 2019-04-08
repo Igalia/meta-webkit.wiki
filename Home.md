@@ -3,22 +3,12 @@ meta-webkit
 
 This layer provides recipes of WebKit based runtimes and browsers for use with OpenEmbedded and/or Yocto.
 
-This layer depends on:
 
-    URI: git://git.openembedded.org/openembedded-core
-    branch: master
-    revision: HEAD
+Dependencies
+------------
 
+Depending on the branch you are using meta-webkit depends on different layers. You can find the dependencies in the README.MD of each branch. ([master](https://github.com/Igalia/meta-webkit/blob/master/README.md), [sumo](https://github.com/Igalia/meta-webkit/blob/sumo/README.md), [rocko](https://github.com/Igalia/meta-webkit/blob/rocko/README.md),...)
 
-    URI: git://git.openembedded.org/meta-openembedded 
-    branch: master
-    revision: HEAD
-
-For Yocto releases prior to thud we highly recommend users to add the meta-gstreamer1.0 layer to their distro:
-
-    URI: https://github.com/OSSystems/meta-gstreamer1.0.git
-    branch: rocko or sumo
-    revision: HEAD
 
 Building an image with WPE
 --------------------------

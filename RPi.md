@@ -29,7 +29,7 @@ git clone https://git.yoctoproject.org/git/poky -b sumo
 git clone git://git.openembedded.org/meta-openembedded -b sumo
 git clone https://github.com/OSSystems/meta-gstreamer1.0 -b sumo
 git clone https://git.yoctoproject.org/git/meta-raspberrypi -b sumo
-git clone https://github.com/Igalia/meta-webkit
+git clone https://github.com/Igalia/meta-webkit -b sumo
 ```
 
 ### Initialize the yocto build environment

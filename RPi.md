@@ -124,7 +124,6 @@ IMAGE_INSTALL_append = " wpewebkit cog"
 ```
 * Note: the line for debug-tweaks is optional, but it makes testing easier (e.g.: enables ssh access for root without password)
 * Note: if you have a raspberrypi2 simply set raspberrypi2 instead of raspberrypi3 in the `MACHINE` line.
-* Note: if you want to test the dyz launcher as well, add dyz also the the list of packages to be installed on the image (after cog).
 
 ### Build the image
 
@@ -173,6 +172,8 @@ In case you are testing with a weston/wayland based image, for this to work you 
 
 # Enabling accelerated video decoding
 
+## Option 1) With proprietary Broadcom OpenGL drivers (`userland` drivers) and `wpebackend-rdk/rpi-dispmanx`
+
 The RPi GPU is capable of decoding H.264 via hardware. To leverage this with WPE we need the following:
 
  1. Select to build an image with the propietary Broadcom OpenGL drivers (`userland` drivers) (option 1 above).
@@ -188,7 +189,11 @@ IMAGE_INSTALL_append = " gstreamer1.0-omx"
 LICENSE_FLAGS_WHITELIST_append = " commercial"
 ```
 
+## Option 2) With Mesa VC4 driver, weston and wpebackend-fdo
+
 **Note**: The instructions above regarding accelerated video decoding have been only tested with the proprietary stack (userland). In theory it should be also possible to enable accelerated hardware decoding in the near future using the open source stack by leveraging the gstreamer v4l2 plugin. The steps for that should be pretty much the same, but installing the v4l2 gstreamer plugin instead of the gstreamer1.0-omx one. Watch https://github.com/anholt/linux/issues/13 for tracking video decode support in the opensource RPi vc4 stack.
+
+See also [this issue](https://github.com/Igalia/meta-webkit/issues/140#issuecomment-579275920) that links some patches for WebKit that may be needed
 
 # Building an image with WebKitGTK+ for the RPi
 

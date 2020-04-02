@@ -103,6 +103,7 @@ IMAGE_FEATURES_append = " ssh-server-dropbear hwcodecs"
 PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-rdk"
 PACKAGECONFIG_pn-wpebackend-rdk = "rpi"
 IMAGE_INSTALL_append = " wpewebkit cog"
+DISABLE_VC4GRAPHICS = "1"
 ```
 * Note: the line for debug-tweaks is optional, but it makes testing easier (e.g.: enables ssh access for root without password)
 * Note: if you have a raspberrypi2 simply set raspberrypi2 instead of raspberrypi3 in the `MACHINE` line.

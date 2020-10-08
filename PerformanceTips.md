@@ -2,17 +2,6 @@
 
 This section lists several tips that can improve the performance of [[WPE]] or [[WebKitGTK]] on your hardware.
 
-## Enabling accelerated 2d canvas
-
-Both WebKitGTK and WPE have a build option named `2dcanvas` on its packageconfig (which is disabled by default).
-If enabled it will use the hardware GPU to accelerate the canvas. To enable it its also needed to enable the gl support on cairo. Example of how to enable it
-* Set on `conf/local.conf`
-   ```
-   PACKAGECONFIG_append_pn-cairo = " glesv2 egl"
-   PACKAGECONFIG_append_pn-wpewebkit = " 2dcanvas"
-   ```
-  * Note: This only is useful if your app uses HTML5 canvas. And the performance varies greatly depending on the hardware and OpenGL drivers in use.
-
 ## Enabling accelerated video decoding (gstreamer-gl)
 
 Both WebKitGTK and WPE have a build option named `gst_gl` on its packageconfig (which is enabled by default).

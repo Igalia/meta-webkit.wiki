@@ -13,7 +13,7 @@ Some considerations to have in mind regarding how this layer is aligned with the
 
 ## Milestones:
 
-Schema: <Year&Month yocto release date>_<yocto release number>_<yocto release name>_i<number of iteration>
+Schema: `<Year&Month yocto release date>_<yocto release number>_<yocto release name>_i<number of iteration>`
 
 ```
 ...

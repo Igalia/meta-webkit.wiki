@@ -17,9 +17,9 @@ Schema: `<Year&Month yocto release date>_<yocto release number>_<yocto release n
 
 ```
 ...
-202010_3.2_gatesgarth_i1 
-202104_3.3_hardknott_i1 (due date 2021-07-01)
-202110_3.4_honister_i1 (due date 2022-01-01)
+202010_3.2_gatesgarth_r1 
+202104_3.3_hardknott_r1 (due date 2021-07-01)
+202110_3.4_honister_r1 (due date 2022-01-01)
 ```
 
 ## List of task to do during a release:

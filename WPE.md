@@ -34,11 +34,7 @@ The usual way to create an image with WPE is:
 
 ## Selecting a WPE launcher.
 
-Currently this layer includes recipes for two launchers:
-
-1. [Cog](https://github.com/Igalia/cog): Cog (previously known as dinghy) is a small launcher designed for the WebKit WPE port. But it also allows to use the WebKit GTK port instead. Cog is small: provides no user interface, and is suitable to be used as a Web application container. Cog may be presented fullscreen depending on the WPE backend being used.
-
-2. [dyz](https://github.com/Igalia/dyz): dyz is a simple launcher for WPE port of WebKit. dyz is written in Lua and depends on LuaJIT. dyz depends on **wpebackend-fdo** (see below).
+Currently this layer includes also a recipe for [Cog](https://github.com/Igalia/cog). Cog (previously known as dinghy) is a small launcher designed for the WebKit WPE port. But it also allows to use the WebKit GTK port instead. Cog is small: provides no user interface, and is suitable to be used as a Web application container. Cog may be presented full screen depending on the WPE backend being used.
 
 ## Selecting a WPE backend.
 

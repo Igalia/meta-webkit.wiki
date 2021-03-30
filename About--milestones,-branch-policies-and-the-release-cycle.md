@@ -19,8 +19,8 @@ Schema: `<Year&Month yocto release date>_<yocto release number>_<yocto release n
 | -------------------------------- |:-------------:| :----------|
 | 202004_3.1_dunfell_final         | dunfell       | 2021-01-04 |
 | 202010_3.2_gatesgarth            | main          | 2021-01-04 |
-| 202010_3.2_gatesgarth_final      | gatesgarth    | 2021-04?   |
-| 202104_3.3_hardknott             | main          | 2021-04?   |
+| 202010_3.2_gatesgarth_final      | gatesgarth    | 2021-03-30 |
+| 202104_3.3_hardknott             | main          | 2021-03-30 |
 | 202104_3.3_hardknott_final       | hardknott     | 2021-10?   |
 | 202110_3.4_honister              | main          | 2021-10?   |
 | 202110_3.4_honister_final        | honister      | 2022-04?   |

@@ -74,7 +74,7 @@ main    ---------------------------------------(M)(FFM)-------------------------
 1. Create a new Pull Request from the `main` branch to work in the required adaptations in layer to make it work with the new stable release
 1. Create new milestone using this schema: `<Year&Month yocto release date>_<yocto release number>_<yocto release name>`
 1. In the Pull Request, add the compatibility mark is added in the `conf/layer.conf` 
-   1. We will try to keep the compatibility and the support in master/main for the lastest 4 releases
+   1. We will try to keep the compatibility and the support in master/main for the latest 4 releases
    1. Other releases not matching with this criteria will be removed from the `LAYERSERIES_COMPAT` variable.
 1. In the Pull Request, update the Yocto release name references with the new release name (this includes the CI files)
 1. Once the Pull Request passes the CI tasks:

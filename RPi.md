@@ -20,16 +20,16 @@ To build WPE for the RPi there are two alternatives:
 ### Get the sources for your yocto build environment
 
 The first thing is to get the [poky](https://git.yoctoproject.org/cgit/cgit.cgi/poky/), [meta-openembedded](http://cgit.openembedded.org/meta-openembedded), [meta-gstreamer1.0](https://github.com/OSSystems/meta-gstreamer1.0.git) and [meta-rapsberrypi](http://git.yoctoproject.org/cgit/cgit.cgi/meta-raspberrypi) layers.
-In this example I'm using _sumo_ as version because is the [last stable available as of time of writing this](https://wiki.yoctoproject.org/wiki/Releases).
+In this example I'm using _gatesgarth_ as version because is the [last stable available as of time of writing this](https://wiki.yoctoproject.org/wiki/Releases).
 
 ```
 mkdir ${HOME}/yocto-rpi3-wpe
 cd ${HOME}/yocto-rpi3-wpe
-git clone https://git.yoctoproject.org/git/poky -b sumo
-git clone git://git.openembedded.org/meta-openembedded -b sumo
-git clone https://github.com/OSSystems/meta-gstreamer1.0 -b sumo
-git clone https://git.yoctoproject.org/git/meta-raspberrypi -b sumo
-git clone https://github.com/Igalia/meta-webkit -b sumo
+git clone https://git.yoctoproject.org/git/poky -b gatesgarth
+git clone git://git.openembedded.org/meta-openembedded -b gatesgarth
+git clone https://github.com/OSSystems/meta-gstreamer1.0 -b gatesgarth
+git clone https://git.yoctoproject.org/git/meta-raspberrypi -b gatesgarth
+git clone https://github.com/Igalia/meta-webkit -b gatesgarth
 ```
 
 ### Initialize the yocto build environment

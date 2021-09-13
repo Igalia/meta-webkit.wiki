@@ -29,7 +29,7 @@ When creating an image with with WebkitGTK+, take into account:
 
         bitbake core-image-sato
 
-  * Run `cog` (or `MiniBrowser`) from an X terminal.
+  * Run `MiniBrowser` from an X terminal.
 
 
 Note about the recipe of webkitgtk in oe-core

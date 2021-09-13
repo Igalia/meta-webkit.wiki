@@ -23,7 +23,6 @@ When creating an image with with WebkitGTK+, take into account:
 
         DISTRO_FEATURES_append = " opengl x11"
         IMAGE_INSTALL_append = " webkitgtk-bin"
-        PACKAGECONFIG_pn-cog = "webkitgtk"
 
   * Then build the X11 image
 

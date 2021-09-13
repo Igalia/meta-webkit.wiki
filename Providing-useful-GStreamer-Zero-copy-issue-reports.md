@@ -21,4 +21,4 @@ $ gst-play-1.0 --videosink glimagesink /path/to/video.mp4
 $ GST_DEBUG="3,webkit*:6" GST_DEBUG_FILE=/tmp/gst.log GST_DEBUG_DUMP_DOT_DIR=/tmp <browser> <url>
 ```
 
-`<browser>` being for instance `cog -P fdo`. In `/tmp/` you should then see a series of `.dot` files and a `gst.log` file. Compress all of them in a single archive and attach it to the bug-report.
+`<browser>` being for instance `cog -P wl`. In `/tmp/` you should then see a series of `.dot` files and a `gst.log` file. Compress all of them in a single archive and attach it to the bug-report.

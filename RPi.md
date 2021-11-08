@@ -14,7 +14,7 @@ To build WPE for the RPi there are 3 alternatives:
 1. Use upstream Mesa `VC4` driver with the `wpebackend-fdo` directly over the  Direct Rendering Manager (DRM) Linux subsystem.
    * Benefits: still a fully open source stack using the DRM as interfacing with GPUs of modern video cards.
    * Limited to kiosk-mode scenarios without window manager.
-1. [:warning: **DEPRECATED** :warning:] Use proprietary Broadcom OpenGL drivers (`userland` drivers) and `wpebackend-rdk/rpi-dispmanx`
+1. :warning: **DEPRECATED** :warning: Use proprietary Broadcom OpenGL drivers (`userland` drivers) and `wpebackend-rdk/rpi-dispmanx`
    * Benefits: currently (as of time of writing this) it has better performance than the VC4 alternative and allows to run WPE full-screen.
    * Limited to 32 bits images for Raspberry Pi models 2 and 3.
 

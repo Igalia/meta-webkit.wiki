@@ -23,7 +23,7 @@ So to get the layers for that, we do:
 ```
 $ mkdir wandboard-yocto
 $ cd wandboard-yocto
-$ repo init -u https://github.com/Freescale/fsl-community-bsp-platform -b rocko
+$ repo init -u https://github.com/Freescale/fsl-community-bsp-platform -b honister
 $ repo sync
 ```
 
@@ -62,10 +62,10 @@ BBLAYERS = " \
 * Edit and add on `conf/local.conf` this
 ```
 # Accelerated video support
-IMAGE_INSTALL_append = " gstreamer1.0-plugins-imx  gstreamer1.0-plugins-imx-meta"
+IMAGE_INSTALL:append = " gstreamer1.0-plugins-imx  gstreamer1.0-plugins-imx-meta"
 
 # WPEWebkit and cog launcher
-IMAGE_INSTALL_append = " wpewebkit cog"
+IMAGE_INSTALL:append = " wpewebkit cog"
 
 # Backend selection
 PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-fdo"

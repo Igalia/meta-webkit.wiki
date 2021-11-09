@@ -7,7 +7,7 @@ This layer provides recipes of WebKit based runtimes and browsers for use with O
 Dependencies
 ------------
 
-Depending on the branch you are using meta-webkit depends on different layers. You can find the dependencies in the README.MD of each branch. ([master](https://github.com/Igalia/meta-webkit/blob/master/README.md), [sumo](https://github.com/Igalia/meta-webkit/blob/sumo/README.md), [rocko](https://github.com/Igalia/meta-webkit/blob/rocko/README.md),...)
+Depending on the branch you are using `meta-webkit` depends on different layers. You can find the dependencies in the `README.MD` of each branch. ([main](https://github.com/Igalia/meta-webkit/blob/main/README.md), [hardknott](https://github.com/Igalia/meta-webkit/blob/hardknott/README.md),...)
 
 
 Building an image with WPE

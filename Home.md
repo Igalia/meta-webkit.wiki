@@ -1,6 +1,5 @@
 This layer provides recipes of WebKit based runtimes and browsers for use with OpenEmbedded and/or Yocto.
 
-
 Dependencies
 ------------
 

@@ -4,7 +4,7 @@ This wiki page documents how to build an image with WPE for the [Wandboard](http
 Please be sure to first read the [[WPE]] introduction page and [[i.MX6]] pages that gives an overview of the launchers and wpebackends available.
 
 
-# Building an image with WPE for the wandboard with the `etanviv` (Mesa driver) drivers
+# Building an image with WPE for the Wandboard with the `etanviv` (Mesa driver) drivers
 
 ### Download and install repo tool from google
 

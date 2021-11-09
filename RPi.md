@@ -16,7 +16,7 @@ To build WPE for the RPi there are 3 alternatives:
    * Limited to kiosk-mode scenarios without window manager.
 1. **DEPRECATED**:exclamation:: Use proprietary Broadcom OpenGL drivers (`userland` drivers) and `wpebackend-rdk/rpi-dispmanx`
    * Benefits: currently (as of time of writing this) it has better performance than the VC4 alternative and allows to run WPE full-screen.
-   * Limited to 32 bits images for Raspberry Pi models 2 and 3.
+   * Limited to 32 bits images **AND** Raspberry Pi models 2 and 3.
 
 ## Common steps: setup the Yocto build environment
 
@@ -112,6 +112,8 @@ In case you are testing with a weston/wayland based image, for this to work you 
 
 
 ## Image with Mesa VC4 driver, DRM and wpebackend-fdo :heavy_check_mark: 
+
+:exclamation: There is an open issue related to the DRM backend in combination with the Raspberry Pi 4. You could check this [comment meta-webkit#275](https://github.com/Igalia/meta-webkit/issues/275#issuecomment-963909594) to find an workaround meanwhile it is not solved in Cog. 
 
 ### Configure the build.
 

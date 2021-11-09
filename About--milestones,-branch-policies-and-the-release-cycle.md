@@ -21,9 +21,11 @@ Schema: `<Year&Month yocto release date>_<yocto release number>_<yocto release n
 | 202010_3.2_gatesgarth            | main          | 2021-01-04 |
 | 202010_3.2_gatesgarth_final      | gatesgarth    | 2021-03-30 |
 | 202104_3.3_hardknott             | main          | 2021-03-30 |
-| 202104_3.3_hardknott_final       | hardknott     | 2021-10?   |
-| 202110_3.4_honister              | main          | 2021-10?   |
+| 202104_3.3_hardknott_final       | hardknott     | 2021-10-27 |
+| 202110_3.4_honister              | main          | 2021-10-27 |
 | 202110_3.4_honister_final        | honister      | 2022-04?   |
+| 202110_3.5_kirkstone             | main          | 2022-04?   |
+| 202110_3.5_kirkstone_final       | kirkstone     | 2022-10?   |
 
 
 ## Branches and branch policies
@@ -31,7 +33,7 @@ Schema: `<Year&Month yocto release date>_<yocto release number>_<yocto release n
 * `main`: The default branch 
 * `main-next` (temporary/rebased from main): Temporarily created to adapt `main` to the new Yocto stable release. This branch can be rebased against `main` by the maintainers. The life-cycle of this branch it is bounded to the **[Release Process](https://github.com/Igalia/meta-webkit/wiki/Release-process/_edit#release-process)**.   
 * `develop/feature/change` branch: Temporary branches when relevant changes can be integrated. This branch can be rebased against `main` by the maintainers.
-* release branches (`dunfell`, `gatesgarth`, ...):Branches associated to an _old-stable_ Yocto release. These branches are the result of the **Release process**
+* release branches (`hardknott`, `honister`, ...):Branches associated to an _old-stable_ Yocto release. These branches are the result of the **Release process**
 
 ### Example histogram 
 ```

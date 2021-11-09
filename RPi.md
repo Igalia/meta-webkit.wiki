@@ -25,20 +25,20 @@ To build WPE for the RPi there are 3 alternatives:
 The first thing is to get the [poky](https://git.yoctoproject.org/cgit/cgit.cgi/poky/), [meta-openembedded](http://cgit.openembedded.org/meta-openembedded), [meta-gstreamer1.0](https://github.com/OSSystems/meta-gstreamer1.0.git) and [meta-rapsberrypi](http://git.yoctoproject.org/cgit/cgit.cgi/meta-raspberrypi) layers.
 In this example I'm using _honister_ as version because is the [last stable available as of time of writing this](https://wiki.yoctoproject.org/wiki/Releases).
 
-```
+``` sh
 mkdir ${HOME}/yocto-rpi-wpe
 cd ${HOME}/yocto-rpi3-wpe
 git clone https://git.yoctoproject.org/git/poky -b honister
 git clone git://git.openembedded.org/meta-openembedded -b honister
 git clone https://git.yoctoproject.org/git/meta-raspberrypi -b honister
-git clone https://github.com/Igalia/meta-webkit -b honister
+git clone https://github.com/Igalia/meta-webkit -b main
 ```
 
 ### Initialize the yocto build environment
 
 Now we should initialization the build environment and do the initial configuration of the build
 
-```
+``` sh
 cd ${HOME}/yocto-rpi-wpe
 source poky/oe-init-build-env build
 ```
@@ -47,7 +47,7 @@ source poky/oe-init-build-env build
 
 Now edit the file `conf/bblayers.conf` and add to it (inside the `BBLAYERS` variable) the paths (full path) to the directories containing the required layers:
 
-```
+``` sh
 $ cat conf/bblayers.conf 
 LCONF_VERSION = "7"
 
@@ -58,7 +58,6 @@ BBFILES ?= ""
 BBLAYERS = " \
   ${BSPDIR}/sources/poky/meta \
   ${BSPDIR}/sources/poky/meta-poky \
-  \
   ${BSPDIR}/sources/meta-openembedded/meta-oe \
   ${BSPDIR}/sources/meta-openembedded/meta-python \
   ${BSPDIR}/sources/meta-raspberrypi \
@@ -71,7 +70,8 @@ BBLAYERS = " \
 ### Configure the build.
 
 Edit the file `conf/local.conf` and add this lines at the bottom:
-```
+
+``` sh
 MACHINE = "raspberrypi3"  # Or: raspberrypi2, raspberrypi4 or raspberrypi4-64
 MACHINE_FEATURES:append = " vc4graphics"
 GPU_MEM_256 = "128"
@@ -96,13 +96,13 @@ bitbake core-image-weston
 
 After it finish building you should be able to find the image inside the subdirectory tmp-glibc/deploy/images/raspberrypi3. Now simply write that raw with dd to a sdcard. If you preffer a GUI program, you can use [etcher](https://etcher.io/) to write the image instead of dd
 
-```
+``` sh
 dd if=tmp/deploy/images/raspberrypi3/core-image-weston-raspberrypi3.wic.bz2 of=/dev/mmcblk0 bs=4k status=progress
 ```
 
 The image should boot and start a weston session. Be sure to connect the ethernet cable on the RPi to your LAN. As wireless doesn't work by default. Once it starts the weston session you should be able to open a weston terminal and run `cog` from there.
 
-```
+``` sh
 cog -P fdo http://wpewebkit.org
 ```
 
@@ -116,7 +116,7 @@ In case you are testing with a weston/wayland based image, for this to work you 
 
 Edit the file `conf/local.conf` and add this lines at the bottom:
 
-```
+``` sh
 MACHINE = "raspberrypi3"  # Or: raspberrypi2, raspberrypi4 or raspberrypi4-64
 MACHINE_FEATURES:append = " vc4graphics"
 GPU_MEM_256 = "128"
@@ -130,13 +130,13 @@ IMAGE_INSTALL:append = " wpewebkit cog"
 
 ### Build the image
 
-```
+``` sh
 bitbake core-image-base
 ```
 
 After it finish building you should be able to find the image inside the subdirectory tmp-glibc/deploy/images/raspberrypi3. Now simply write that raw with dd to a sdcard. If you preffer a GUI program, you can use [etcher](https://etcher.io/) to write the image instead of dd
 
-```
+``` sh
 dd if=tmp/deploy/images/raspberrypi3/core-image-base-raspberrypi3.wic.bz2 of=/dev/mmcblk0 bs=4k status=progress
 ```
 
@@ -144,20 +144,20 @@ dd if=tmp/deploy/images/raspberrypi3/core-image-base-raspberrypi3.wic.bz2 of=/de
 
 The image should boot and start a weston session. Be sure to connect the ethernet cable on the RPi to your LAN. As wireless doesn't work by default. Once it starts the weston session you should be able to open a weston terminal and run `cog` from there.
 
-```
+``` sh
 cog -P drm http://wpewebkit.org
 ```
 
 
-## Image with proprietary Broadcom OpenGL drivers (`userland` drivers) and `wpebackend-rdk` (rpi-dispmanx)
+## Image with proprietary Broadcom OpenGL drivers (`userland` drivers) and `wpebackend-rdk` (_rpi-dispmanx_) :warning:
 
-**DEPRECATED** (:warning:)
+**DEPRECATED**
 
 ### Configure the build.
 
 Edit the file `conf/local.conf` and add this lines at the bottom:
 
-```
+``` sh
 MACHINE = "raspberrypi3"  # Or: raspberrypi2. Other machines (ex: based on raspberrypi4 are not supported by this backend) 
 GPU_MEM_256 = "128"
 GPU_MEM_512 = "196"
@@ -174,7 +174,7 @@ DISABLE_VC4GRAPHICS = "1"
 
 Finally you are ready to build an image with weston and WPE for the rpi3, to achieve that simply run
 
-```
+``` sh
 bitbake core-image-base
 ```
 
@@ -182,48 +182,25 @@ bitbake core-image-base
 
 After it finish building you should be able to find the image inside the subdirectory tmp-glibc/deploy/images/raspberrypi3. Now simply write that raw with dd to a sdcard. If you prefer a GUI program, you can use [etcher](https://etcher.io/) to write the image instead of dd
 
-```
+``` sh
 dd if=tmp/deploy/images/raspberrypi3/core-image-base-raspberrypi3.wic.bz2 of=/dev/mmcblk0 bs=4k status=progress
 ```
 
 The image should boot. Be sure to connect the ethernet cable on the RPi to your LAN. As wireless doesn't work by default. Once the login prompt is shown in the screen you can login and launch `cog` from there.
 
-```
+``` sh
 cog http://wpewebkit.org
 ```
 
 You need to export this two environment variables before running the launcher to have mouse and/or touchscreen support
 
-```
+``` sh
 export WPE_BCMRPI_TOUCH=1
 export WPE_BCMRPI_CURSOR=1
 cog http://wpewebkit.org
 ```
 
 
-# Enabling accelerated video decoding
-
-## With proprietary Broadcom OpenGL drivers (`userland` drivers) and `wpebackend-rdk/rpi-dispmanx`
-
-**Limited to:** 32 bits images for Raspberry Pi 2 and 3.
-
-The RPi GPU is capable of decoding H.264 via hardware. To leverage this with WPE we need the following:
-
- 1. Select to build an image with the proprietary Broadcom OpenGL drivers (`userland` drivers) (option 1 above).
- 1. Ensure the version of GStreamer being used is 1.10 or newer. You may need to update your Yocto version if you have an older version.
- 1. Ensure the gl plugin of gstreamer-plugins-bad is being built. It should build by default if you add this to `conf/local.conf`
-
-```
-DISTRO_FEATURES:append = " opengl"
-```
-
- 1. Ensure the packageconfig `gst_gl` is enabled on WPE (this is the default)
- 1. Install the `gstreamer-omx` plugins into the image. You can do this by adding to `conf/local.conf`
-
-```
-IMAGE_INSTALL:append = " gstreamer1.0-omx"
-LICENSE_FLAGS_WHITELIST:append = " commercial"
-```
 
 ## With Mesa VC4 driver and wpebackend-fdo
 
@@ -235,7 +212,7 @@ See also [this issue](https://github.com/Igalia/meta-webkit/issues/140#issuecomm
 
 Currently the only supported way to compile WebKitGTK+ for the RPi is using Mesa `VC4` driver. The instructions are similar to building WPE, with the following `local.conf` to build with X11:
 
-```
+``` sh
 MACHINE = "raspberrypi3"
 MACHINE_FEATURES_append = " vc4graphics"
 GPU_MEM_256 = "128"
@@ -251,3 +228,28 @@ PACKAGECONFIG:pn-cog = "webkitgtk"
 Then, run `bitbake core-image-sato`
 
 **Note**: Use `DISTRO_FEATURES_append = " opengl wayland"` and run `bitbake core-image-weston` to build for Wayland instead.
+
+
+# Enabling accelerated video decoding
+
+## With proprietary Broadcom OpenGL drivers (`userland` drivers) and `wpebackend-rdk/rpi-dispmanx`
+
+:exclamation: **Limited to:** 32 bits images for Raspberry Pi 2 and 3.
+
+The RPi GPU is capable of decoding H.264 via hardware. To leverage this with WPE we need the following:
+
+ 1. Select to build an image with the proprietary Broadcom OpenGL drivers (`userland` drivers) (option 1 above).
+ 1. Ensure the version of GStreamer being used is 1.10 or newer. You may need to update your Yocto version if you have an older version.
+ 1. Ensure the gl plugin of gstreamer-plugins-bad is being built. It should build by default if you add this to `conf/local.conf`
+
+``` sh
+DISTRO_FEATURES:append = " opengl"
+```
+
+ 1. Ensure the packageconfig `gst_gl` is enabled on WPE (this is the default)
+ 1. Install the `gstreamer-omx` plugins into the image. You can do this by adding to `conf/local.conf`
+
+``` sh
+IMAGE_INSTALL:append = " gstreamer1.0-omx"
+LICENSE_FLAGS_WHITELIST:append = " commercial"
+```

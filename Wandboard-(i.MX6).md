@@ -4,7 +4,7 @@ This wiki page documents how to build an image with WPE for the [Wandboard](http
 Please be sure to first read the [[WPE]] introduction page and [[i.MX6]] pages that gives an overview of the launchers and wpebackends available.
 
 
-# Building an image with WPE for the wandboard with the Vivante (propietary) drivers
+# Building an image with WPE for the wandboard with the `etanviv` (Mesa driver) drivers
 
 ### Download and install repo tool from google
 
@@ -17,8 +17,7 @@ $ export PATH="${HOME}/bin/:${PATH}"
 
 ### Get yocto layers from Freescale/NXP 
 
-We are using rocko version on this example (its the last stable tested as of the moment of writing this).
-So to get the layers for that, we do:
+We are using rocko version on this example (it is the last stable tested as of the moment of writing this). So to get the layers for that, we do:
 
 ```
 $ mkdir wandboard-yocto
@@ -28,13 +27,13 @@ $ repo sync
 ```
 
 ### Get meta-webkit layer
-```
+``` sh
 $ cd sources
 $ git clone https://github.com/Igalia/meta-webkit
 ```
 
 ### Init the yocto build environment
-```
+``` sh
 $ cd .. 
 $ MACHINE=wandboard DISTRO=fslc-wayland source setup-environment build
 # Read and accept the EULA if you want to continue
@@ -43,7 +42,7 @@ $ MACHINE=wandboard DISTRO=fslc-wayland source setup-environment build
 ### Add meta-webkit to the layer list in bblayers.conf
 Edit the file `conf/bblayers.conf` and add meta-webkit at the bottom of the `BBLAYERS` list , so it looks like this:
 
-```
+``` sh
 BBLAYERS = " \
   ${BSPDIR}/sources/poky/meta \
   ${BSPDIR}/sources/poky/meta-poky \
@@ -78,7 +77,7 @@ PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-fdo"
 
 
 ### Build the image:
-```
+``` sh
 bitbake core-image-weston
 ```
 
@@ -86,7 +85,7 @@ bitbake core-image-weston
 
 When it finish simply uncompress and write raw the wic image (with dd for example) to an sdcard and boot the board with it
 
-```
+``` sh
 cat tmp/deploy/images/wandboard/core-image-weston-wandboard.wic.gz | gzip -dc | dd of=/dev/mmcblk0 bs=4k 
 ```
 

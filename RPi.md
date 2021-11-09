@@ -14,7 +14,7 @@ To build WPE for the RPi there are 3 alternatives:
 1. Use upstream Mesa `VC4` driver with the `wpebackend-fdo` directly over the  Direct Rendering Manager (DRM) Linux subsystem.
    * Benefits: still a fully open source stack using the DRM as interfacing with GPUs of modern video cards.
    * Limited to kiosk-mode scenarios without window manager.
-1. :warning: **DEPRECATED** :warning: Use proprietary Broadcom OpenGL drivers (`userland` drivers) and `wpebackend-rdk/rpi-dispmanx`
+1. **DEPRECATED**:exclamation:: Use proprietary Broadcom OpenGL drivers (`userland` drivers) and `wpebackend-rdk/rpi-dispmanx`
    * Benefits: currently (as of time of writing this) it has better performance than the VC4 alternative and allows to run WPE full-screen.
    * Limited to 32 bits images for Raspberry Pi models 2 and 3.
 
@@ -151,7 +151,7 @@ cog -P drm http://wpewebkit.org
 
 ## Image with proprietary Broadcom OpenGL drivers (`userland` drivers) and `wpebackend-rdk` (rpi-dispmanx)
 
-**Status**: :warning: **Deprecated** :warning:
+**DEPRECATED** (:warning:)
 
 ### Configure the build.
 
@@ -180,13 +180,13 @@ bitbake core-image-base
 
 ### Test the image
 
-After it finish building you should be able to find the image inside the subdirectory tmp-glibc/deploy/images/raspberrypi3. Now simply write that raw with dd to a sdcard. If you preffer a GUI program, you can use [etcher](https://etcher.io/) to write the image instead of dd
+After it finish building you should be able to find the image inside the subdirectory tmp-glibc/deploy/images/raspberrypi3. Now simply write that raw with dd to a sdcard. If you prefer a GUI program, you can use [etcher](https://etcher.io/) to write the image instead of dd
 
 ```
 dd if=tmp/deploy/images/raspberrypi3/core-image-base-raspberrypi3.wic.bz2 of=/dev/mmcblk0 bs=4k status=progress
 ```
 
-The image should boot. Be sure to connect the ethernet cable on the RPi to your LAN. As wireless doesn't work by default. Once the login promtp is shown in the screen you can login and launch `cog` from there.
+The image should boot. Be sure to connect the ethernet cable on the RPi to your LAN. As wireless doesn't work by default. Once the login prompt is shown in the screen you can login and launch `cog` from there.
 
 ```
 cog http://wpewebkit.org
@@ -209,7 +209,7 @@ cog http://wpewebkit.org
 
 The RPi GPU is capable of decoding H.264 via hardware. To leverage this with WPE we need the following:
 
- 1. Select to build an image with the propietary Broadcom OpenGL drivers (`userland` drivers) (option 1 above).
+ 1. Select to build an image with the proprietary Broadcom OpenGL drivers (`userland` drivers) (option 1 above).
  1. Ensure the version of GStreamer being used is 1.10 or newer. You may need to update your Yocto version if you have an older version.
  1. Ensure the gl plugin of gstreamer-plugins-bad is being built. It should build by default if you add this to `conf/local.conf`
 

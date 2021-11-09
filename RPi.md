@@ -209,7 +209,7 @@ cog http://wpewebkit.org
 
 ## With proprietary Broadcom OpenGL drivers (`userland` drivers) and `wpebackend-rdk/rpi-dispmanx`
 
-:exclamation: **Limited to:** 32 bits images for Raspberry Pi 2 and 3.
+:exclamation: **Limited to:** 32 bits images AND Raspberry Pi 2 and 3.
 
 The RPi GPU is capable of decoding H.264 via hardware. To leverage this with WPE we need the following:
 

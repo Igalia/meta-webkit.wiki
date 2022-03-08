@@ -27,7 +27,7 @@ In this example I'm using _honister_ as version because is the [last stable avai
 
 ``` sh
 mkdir ${HOME}/yocto-rpi-wpe
-cd ${HOME}/yocto-rpi3-wpe
+cd ${HOME}/yocto-rpi-wpe
 git clone https://git.yoctoproject.org/git/poky -b honister
 git clone git://git.openembedded.org/meta-openembedded -b honister
 git clone https://git.yoctoproject.org/git/meta-raspberrypi -b honister
@@ -52,16 +52,16 @@ $ cat conf/bblayers.conf
 LCONF_VERSION = "7"
 
 BBPATH = "${TOPDIR}"
-BSPDIR := "${@os.path.abspath(os.path.dirname(d.getVar('FILE', True)) + '/../../..')}"
+BSPDIR := "${@os.path.abspath(os.path.dirname(d.getVar('FILE', True)) + '/../..')}"
 
 BBFILES ?= ""
 BBLAYERS = " \
-  ${BSPDIR}/sources/poky/meta \
-  ${BSPDIR}/sources/poky/meta-poky \
-  ${BSPDIR}/sources/meta-openembedded/meta-oe \
-  ${BSPDIR}/sources/meta-openembedded/meta-python \
-  ${BSPDIR}/sources/meta-raspberrypi \
-  ${BSPDIR}/sources/meta-webkit \
+  ${BSPDIR}/poky/meta \
+  ${BSPDIR}/poky/meta-poky \
+  ${BSPDIR}/meta-openembedded/meta-oe \
+  ${BSPDIR}/meta-openembedded/meta-python \
+  ${BSPDIR}/meta-raspberrypi \
+  ${BSPDIR}/meta-webkit \
 "
 ```
 
@@ -72,12 +72,12 @@ BBLAYERS = " \
 Edit the file `conf/local.conf` and add this lines at the bottom:
 
 ``` sh
-MACHINE = "raspberrypi3"  # Or: raspberrypi2, raspberrypi4 or raspberrypi4-64
+MACHINE = "raspberrypi3" 
 MACHINE_FEATURES:append = " vc4graphics"
 GPU_MEM_256 = "128"
 GPU_MEM_512 = "196"
 GPU_MEM_1024 = "396"
-DISTRO_FEATURES_append = " opengl egl wayland"
+DISTRO_FEATURES:append = " opengl egl wayland"
 EXTRA_IMAGE_FEATURES = "debug-tweaks"
 IMAGE_FEATURES:append = " ssh-server-dropbear hwcodecs"
 PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-fdo"
@@ -85,7 +85,7 @@ IMAGE_INSTALL:append = " wpewebkit cog"
 ```
 
 * **Note:** the line for `debug-tweaks` is optional, but it makes testing easier (e.g.: enables ssh access for root without password)
-* **Note:** if you have a raspberrypi2 simply set raspberrypi2 instead of raspberrypi3 in the `MACHINE` line.
+* **Note:** you can set raspberrypi2, raspberrypi4 or raspberrypi4-64 instead of raspberrypi3 in the `MACHINE` line.
 
 ### Build the image
 

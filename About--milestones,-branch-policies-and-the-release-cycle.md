@@ -24,9 +24,10 @@ Schema: `<Year&Month yocto release date>_<yocto release number>_<yocto release n
 | 202104_3.3_hardknott_final       | hardknott     | 2021-10-27 |
 | 202110_3.4_honister              | main          | 2021-10-27 |
 | 202110_3.4_honister_final        | honister      | 2022-04?   |
-| 202110_3.5_kirkstone             | main          | 2022-04?   |
-| 202110_3.5_kirkstone_final       | kirkstone     | 2022-10?   |
-
+| 202110_4.0_kirkstone             | main          | 2022-04?   |
+| 202110_4.0_kirkstone_final       | kirkstone     | 2022-10?   |
+| 202110_4.1_langdale              | main          | 2022-04?   |
+| 202110_4.1_langdale_final        | langdale      | 2022-10?   |
 
 ## Branches and branch policies
 
@@ -76,7 +77,7 @@ main    ---------------------------------------(M)(FFM)-------------------------
 1. Create a new Pull Request from the `main` branch to work in the required adaptations in layer to make it work with the new stable release
 1. Create new milestone using this schema: `<Year&Month yocto release date>_<yocto release number>_<yocto release name>`
 1. In the Pull Request, add the compatibility mark is added in the `conf/layer.conf` 
-   1. We will try to keep the compatibility and the support in master/main for the latest 4 releases
+   1. We will try to keep the compatibility and the support in master/main for the latest 4 releases OR 2 the latest LTS releases
    1. Other releases not matching with this criteria will be removed from the `LAYERSERIES_COMPAT` variable.
 1. In the Pull Request, update the Yocto release name references with the new release name (this includes the CI files)
 1. Once the Pull Request passes the CI tasks:

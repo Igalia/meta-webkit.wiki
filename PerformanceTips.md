@@ -7,9 +7,9 @@ This section lists several tips that can improve the performance of [[WPE]] or [
 Both WebKitGTK and WPE have a build option named `gst_gl` on its packageconfig (which is enabled by default).
 If enabled it will enable decoding of videos inside the engine directly to an opengl surface, which allows for zero-copy composition. In order to also leverage hardware accelerated video decoding a gstreamer plugin supporting the platform has to be included on the image. Check for example how this can be done on the guides for the [[RPi]] or [[i.MX6]]
 
-## Tunning Weston repaint-window
+## Tuning Weston repaint-window
 
-On some hardware and with some of backends that run over a wayland session, it may happen that the weston default  repaint window interval (7ms) is too low for WPE. That causes that WPE sometimes fails to deliver the frame in time for the vsync, causing a low frame-rate.
+On some hardware and with some backends that run over a wayland session, it may happen that the weston default repaint window interval (7ms) is too low for WPE. That causes WPE to sometimes fail to deliver the frame in time for the vsync, causing a low frame-rate.
 
 To see if you are affected by this, you can open [this simple benchmark of ```requestAnimationFrame()```](https://people.igalia.com/clopez/wkbug/fps-counter/raf_onload.html ) with WPE and check the value you get on your board: 
 

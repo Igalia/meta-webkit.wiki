@@ -12,13 +12,13 @@ When reporting a bug please provide the following informations:
 Check if this runs smoothly and doesn't use too much CPU:
 
 ```shell
-$ gst-play-1.0 --videosink glimagesink /path/to/video.mp4
+gst-play-1.0 --videosink glimagesink /path/to/video.mp4
 ```
 
 # In WebKit
 
 ```shell
-$ GST_DEBUG="3,webkit*:6" GST_DEBUG_FILE=/tmp/gst.log GST_DEBUG_DUMP_DOT_DIR=/tmp <browser> "https://..."
+GST_DEBUG="3,webkit*:6" GST_DEBUG_FILE=/tmp/gst.log GST_DEBUG_DUMP_DOT_DIR=/tmp <browser> "https://..."
 ```
 
 `<browser>` being for instance `cog -P wl`. In `/tmp/` you should then see a series of `.dot` files and a `gst.log` file. Compress all of them in a single archive and attach it to the bug-report.

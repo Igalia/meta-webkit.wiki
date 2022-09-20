@@ -32,7 +32,7 @@ Schema: `<Year&Month yocto release date>_<yocto release number>_<yocto release n
 ## Branches and branch policies
 
 * `main`: The default branch 
-* `main-next` (temporary/rebased from main): Temporarily created to adapt `main` to the new Yocto stable release. This branch can be rebased against `main` by the maintainers. The life-cycle of this branch it is bounded to the **[Release Process](https://github.com/Igalia/meta-webkit/wiki/Release-process/_edit#release-process)**.   
+* `main-next` (temporary/rebased from main): Temporarily created to adapt `main` to the new Yocto stable release. This branch can be rebased against `main` by the maintainers. The life-cycle of this branch it is bounded to the **[Release Process](https://github.com/Igalia/meta-webkit/wiki/About--milestones,-branch-policies-and-the-release-cycle#release-process)**.   
 * `develop/feature/change` branch: Temporary branches when relevant changes can be integrated. This branch can be rebased against `main` by the maintainers.
 * release branches (`hardknott`, `honister`, ...):Branches associated to an _old-stable_ Yocto release. These branches are the result of the **Release process**
 

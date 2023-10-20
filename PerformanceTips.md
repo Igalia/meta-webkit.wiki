@@ -33,4 +33,4 @@ Some workloads (for example: [MotionMark](https://browserbench.org/MotionMark1.2
 echo performance | tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
 ```
 
-* Or you can permanently set it by changing the kernel `cmdline` by adding the string `cpufreq.default_governor=powersave`  to the file `/boot/cmdline.txt`.
+* Or you can permanently set it by changing the kernel `cmdline` by adding the string `cpufreq.default_governor=performance`  to the file `/boot/cmdline.txt`.

@@ -23,3 +23,11 @@ To do that edit your weston.ini file (typically in `/etc/weston.ini`) and add so
 * After that, restart weston (or reboot the board).
 
 The value is in milliseconds. The best value should be something between 7 and 1000/60. Try with different values to check which one works better on your board.
+
+## Set CPU governor to performance
+
+Some workloads (for example: [MotionMark](https://browserbench.org/MotionMark1.2/)) have better performance if the CPU is always set to the higher frequency.
+
+```
+echo performance | tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
+```

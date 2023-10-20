@@ -28,6 +28,9 @@ The value is in milliseconds. The best value should be something between 7 and 1
 
 Some workloads (for example: [MotionMark](https://browserbench.org/MotionMark1.2/)) have better performance if the CPU is always set to the higher frequency.
 
+* You can try to temporally set it (until next reboot) with this command:
 ```
 echo performance | tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
 ```
+
+* Or you can permanently set it by changing the kernel `cmdline` by adding the string `cpufreq.default_governor=powersave`  to the file `/boot/cmdline.txt`.

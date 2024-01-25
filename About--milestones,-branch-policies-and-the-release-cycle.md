@@ -23,11 +23,17 @@ Schema: `<Year&Month yocto release date>_<yocto release number>_<yocto release n
 | 202104_3.3_hardknott             | main          | 2021-03-30 |
 | 202104_3.3_hardknott_final       | hardknott     | 2021-10-27 |
 | 202110_3.4_honister              | main          | 2021-10-27 |
-| 202110_3.4_honister_final        | honister      | 2022-04?   |
-| 202110_4.0_kirkstone             | main          | 2022-04?   |
-| 202110_4.0_kirkstone_final       | kirkstone     | 2022-10?   |
-| 202110_4.1_langdale              | main          | 2022-04?   |
-| 202110_4.1_langdale_final        | langdale      | 2022-10?   |
+| 202110_3.4_honister_final        | honister      | 2022-12   |
+| 202204_4.0_kirkstone             | main          | 2022-06   |
+| 202204_4.0_kirkstone_final       | kirkstone     | 2022-12   |
+| 202210_4.1_langdale              | main          | 2024-01   |
+| 202210_4.1_langdale_final        | langdale      | 2024-01   |
+| 202304_4.2_mickledore            | main          | 2024-01   |
+| 202304_4.2_mickledore_final      | mickledore    | skip   |
+| 202311_4.3_nanbield              | main          | 2024-01   |
+| 202311_4.3_nanbield_final        | nanbield      | 2024-04?   |
+| 202404_5.0_scarthgap             | main          | 2024-04?   |
+| 202404_5.0_scarthgap_final       | langdale      | 2024-10?   |
 
 ## Branches and branch policies
 

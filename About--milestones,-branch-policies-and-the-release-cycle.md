@@ -31,9 +31,13 @@ Schema: `<Year&Month yocto release date>_<yocto release number>_<yocto release n
 | 202304_4.2_mickledore            | main          | 2024-01   |
 | 202304_4.2_mickledore_final      | mickledore    | skip   |
 | 202311_4.3_nanbield              | main          | 2024-01   |
-| 202311_4.3_nanbield_final        | nanbield      | 2024-04?   |
-| 202404_5.0_scarthgap             | main          | 2024-04?   |
-| 202404_5.0_scarthgap_final       | langdale      | 2024-10?   |
+| 202311_4.3_nanbield_final        | nanbield      | 2024-04   |
+| 202404_5.0_scarthgap             | main          | 2024-03-28   |
+| 202404_5.0_scarthgap_final       | scarthgap      | 2024-10?   |
+| 202410_5.1_styhead            | main          | 2024-10?   |
+| 202410_5.1_styhead_final      | styhead    | 2025-04?   |
+| 202411_5.2_walnascar             | main          | 2025-04   |
+| 202411_5.2_walnascar_final       | walnascar      | 2025-10   |
 
 ## Branches and branch policies
 

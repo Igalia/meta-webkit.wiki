@@ -89,8 +89,7 @@ main    ---------------------------------------(M)(FFM)-------------------------
 1. In the Pull Request, add the compatibility mark is added in the `conf/layer.conf` 
    1. We will try to keep the compatibility and the support in master/main for the latest 4 releases OR 2 the latest LTS releases
    1. Other releases not matching with this criteria will be removed from the `LAYERSERIES_COMPAT` variable.
-1. In the Pull Request, update the Yocto release name references with the new release name (this includes the CI files)
+1. In the Pull Request, update the Yocto release name references with the new release name (this includes the [CI workflows](https://github.com/Igalia/meta-webkit/blob/main/.github/workflows/test-build.yml), [the CI manifests](https://github.com/Igalia/meta-webkit/tree/main/.github/manifest) and the [current release sync mirror task](https://github.com/Igalia/meta-webkit/edit/main/.github/workflows/sync-main-current-release.yml) even others files).
 1. Once the Pull Request passes the CI tasks:
-   1. Create a new branch from the `main` branch and named as the old-stable branch name
    1. Integrate the Pull Request in `main` (**fast-forward-merge**)
    1. Close the current milestone associated to the *old-stable* branch (the name should include the name of the already *old-stable* Yocto Release)

@@ -9,7 +9,7 @@ The `meta-webkit` layer tries to keep aligned the development cycle with the Yoc
 Some considerations to have in mind regarding how this layer is aligned with the Yocto Release:
 
 * `main` is always compatible with the current stable Yocto release
-* a branch for the `old-stable` is created immediately a new release is released
+* a branch for the `next-stable` is created immediately a new layer codename is available in the Yocto Poky `master` branch
 
 ## Milestones:
 
@@ -44,7 +44,7 @@ Schema: `<Year&Month yocto release date>_<yocto release number>_<yocto release n
 * `main`: The default branch 
 * `main-next` (temporary/rebased from main): Temporarily created to adapt `main` to the new Yocto stable release. This branch can be rebased against `main` by the maintainers. The life-cycle of this branch it is bounded to the **[Release Process](https://github.com/Igalia/meta-webkit/wiki/About--milestones,-branch-policies-and-the-release-cycle#release-process)**.   
 * `develop/feature/change` branch: Temporary branches when relevant changes can be integrated. This branch can be rebased against `main` by the maintainers.
-* release branches (`hardknott`, `honister`, ...):Branches associated to an _old-stable_ Yocto release. These branches are the result of the **Release process**
+* release branches (`hardknott`, `honister`, ...):Branches associated to an Yocto release. These branches are the result of the **Release process**
 
 ### Example histogram 
 ```
@@ -83,8 +83,8 @@ main    ---------------------------------------(M)(FFM)-------------------------
 
 ### List of task to do during a release:
 
-1. The Release Process starts once the new Yocto release is released
-1. Create a new Pull Request from the `main` branch to work in the required adaptations in layer to make it work with the new stable release
+1. The Release Process starts once the new Yocto release is available in Poky (`master` branch)
+1. Create a new Pull Request from the `main` branch to work in the required adaptations in layer to make it work with the _next-stable_ release
 1. Create new milestone using this schema: `<Year&Month yocto release date>_<yocto release number>_<yocto release name>`
 1. In the Pull Request, add the compatibility mark is added in the `conf/layer.conf` 
    1. We will try to keep the compatibility and the support in master/main for the latest 4 releases OR 2 the latest LTS releases
@@ -93,3 +93,11 @@ main    ---------------------------------------(M)(FFM)-------------------------
 1. Once the Pull Request passes the CI tasks:
    1. Integrate the Pull Request in `main` (**fast-forward-merge**)
    1. Close the current milestone associated to the *old-stable* branch (the name should include the name of the already *old-stable* Yocto Release)
+
+## Maintenance Policy
+
+* Active maintenance will be provided for branches that are still alive within the Yocto Project ([Yocto Project Releases](https://wiki.yoctoproject.org/wiki/Releases)).
+* Updates to WebKit recipes will be prioritized in the branch associated with the *next stable* version, which is generally synchronized with the `main` branch of the repository.
+* Maintenance patches are accepted for all branches associated with a Yocto release that is active at that time.
+* Efforts will be made to keep WebKit recipes updated for previously active branches as much as possible.
+* Maintenance of LTS branches will be prioritized. 

@@ -36,8 +36,8 @@ Schema: `<Year&Month yocto release date>_<yocto release number>_<yocto release n
 | 202404_5.0_scarthgap_final       | scarthgap      | 2024-10?   |
 | 202410_5.1_styhead            | main          | 2024-10?   |
 | 202410_5.1_styhead_final      | styhead    | 2025-04?   |
-| 202411_5.2_walnascar             | main          | 2025-04   |
-| 202411_5.2_walnascar_final       | walnascar      | 2025-10   |
+| 202505_5.2_walnascar             | main          | 2025-05   |
+| 202505_5.2_walnascar_final       | walnascar      | 2025-10   |
 | 202510_5.3_whinlatter            | main          | 2025-10?   |
 | 202510_5.3_whinlatter_final      | whinlatter    | 2026-04?   |
 | 202604_6.0_wrynose             | main          | 2026-04   |

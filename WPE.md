@@ -19,7 +19,7 @@ The usual way to create an image with WPE is:
 
     **IMPORTANT**: With the lines above we are making a selection of the wpebackend that will be used (`wpebackend-fdo`) as well of the launcher (`cog`). Read below to have a better understanding of the backends and launchers available.
 
-  * Then build the target image, for example: `bitbake core-image-weston:
+  * Then build the target image, for example: `bitbake core-image-weston`
   * Run `cog` from a Weston terminal.
 
 **NOTE**: If your target hardware is a Raspberry Pi or a board based on i.MX6 then check the extended documentation about WPE on this platforms on the links below:

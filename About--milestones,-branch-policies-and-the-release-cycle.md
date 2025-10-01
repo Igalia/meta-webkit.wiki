@@ -100,8 +100,8 @@ main    ---------------------------------------(M)(FFM)-------------------------
 
 ## Maintenance Policy
 
-* Active maintenance will be provided for branches that are still alive within the Yocto Project ([Yocto Project Releases](https://wiki.yoctoproject.org/wiki/Releases)).
-* Updates to WebKit recipes will be prioritized in the branch associated with the *next stable* version, which is generally synchronized with the `main` branch of the repository.
-* Maintenance patches are accepted for all branches associated with a Yocto release that is active at that time.
-* Efforts will be made to keep WebKit recipes updated for previously active branches as much as possible.
-* Maintenance of LTS branches will be prioritized. 
+* Decision making for maintenance prioritize the LTS branches. 
+* Active maintenance will be provided for LTS branches that are still alive within the Yocto Project ([Yocto Project Releases](https://wiki.yoctoproject.org/wiki/Releases)).
+* Updates to WebKit recipes will be prioritized in the branch associated with the *-latest* branches, which are generally synchronized with the `main` branch of the repository.
+* Maintenance patches are accepted for all branches associated with a Yocto LTS release that is active at that time.
+* Efforts will be made to keep WebKit recipes updated for previously active branches as much as possible but without any warranty.

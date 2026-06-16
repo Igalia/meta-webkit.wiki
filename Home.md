@@ -1,5 +1,10 @@
 This layer provides recipes of WebKit based runtimes and browsers for use with OpenEmbedded and/or Yocto.
 
+Release process and branches
+----------------------------
+
+Check [[About--milestones,-branch-policies-and-the-release-cycle]]
+
 Dependencies
 ------------
 

@@ -9,7 +9,7 @@ Please be sure to first read the [[WPE]] introduction page that gives an overvie
 To build WPE for the RPi there are 3 alternatives:
 
 
-1. Use upstream Mesa `VC4` driver with the `wpebackend-fdo` through the `wayland` protocol ([Weston](https://gitlab.freedesktop.org/wayland/weston/-/blob/master/README.md)).
+1. Use upstream Mesa `VC4` driver with the `wpebackend-fdo` through the `wayland` p rotocol ([Weston](https://gitlab.freedesktop.org/wayland/weston/-/blob/master/README.md)).
    * Benefits: you get a fully open source stack and you also get to test the graphic architecture the project is currently pushing for (next-gen graphics pipeline)
 1. Use upstream Mesa `VC4` driver with the `wpebackend-fdo` directly over the  Direct Rendering Manager (DRM) Linux subsystem.
    * Benefits: still a fully open source stack using the DRM as interfacing with GPUs of modern video cards.
@@ -77,7 +77,7 @@ MACHINE_FEATURES:append = " vc4graphics"
 GPU_MEM_256 = "128"
 GPU_MEM_512 = "196"
 GPU_MEM_1024 = "396"
-DISTRO_FEATURES:append = " opengl egl wayland"
+DISTRO_FEATURES:append = " opengl wayland"
 EXTRA_IMAGE_FEATURES = "debug-tweaks"
 IMAGE_FEATURES:append = " ssh-server-dropbear hwcodecs"
 PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-fdo"
@@ -125,7 +125,7 @@ MACHINE_FEATURES:append = " vc4graphics"
 GPU_MEM_256 = "128"
 GPU_MEM_512 = "196"
 GPU_MEM_1024 = "396"
-DISTRO_FEATURES_append = " opengl egl wayland"
+DISTRO_FEATURES_append = " opengl wayland"
 EXTRA_IMAGE_FEATURES = "debug-tweaks"
 IMAGE_FEATURES:append = " ssh-server-dropbear hwcodecs"
 PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-fdo"

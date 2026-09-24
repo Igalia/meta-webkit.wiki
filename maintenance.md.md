@@ -72,4 +72,4 @@ As of 2026-09, from the dates in [Milestones](milestones.md):
 | `kirkstone`, `dunfell` | Yocto EOL (~2026-04 and 2024-05); best effort or archived | Ended |
 | Non‑LTS branches (`gatesgarth` … `walnascar`) | Yocto EOL; archived | Ended |
 
-See also: [Branches](branches.md) for the branch layout and the motivation for the `<codename>-latest` branches.
+See also: [Branches](branches) for the branch layout and the motivation for the `<codename>-latest` branches.

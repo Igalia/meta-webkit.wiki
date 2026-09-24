@@ -8,9 +8,9 @@
 >
 > Only one `<LTS>-latest` follows `main` at a time. When a new LTS arrives, the old one becomes patch‑only, or receives backports from `main` if its rolling date is extended. Non‑LTS release branches are best effort only.
 
-The `meta-webkit` layer tries to keep aligned the development cycle with the Yocto Project. This page describes the branches of the `meta-webkit` layer: what each branch is for, how branches relate to Yocto Project releases, and how long they are maintained. It is useful for choosing which branch to build from and for maintainers following the [Release Process](release-process.md).
+The `meta-webkit` layer tries to keep aligned the development cycle with the Yocto Project. This page describes the branches of the `meta-webkit` layer: what each branch is for, how branches relate to Yocto Project releases, and how long they are maintained. It is useful for choosing which branch to build from and for maintainers following the [Release Process](release-process).
 
-See [Milestones](milestones.md) for the dates of each release and branch, and [Maintenance Policy](maintenance.md) for what each branch receives.
+See [Milestones](milestones) for the dates of each release and branch, and [Maintenance Policy](maintenance) for what each branch receives.
 
 Some considerations to have in mind regarding how this layer is aligned with the Yocto Release:
 
@@ -23,14 +23,14 @@ Some considerations to have in mind regarding how this layer is aligned with the
 ## Branches
 
 * `main`: The default branch. It tracks the current development, targets the next Yocto stable release and, via the current `<LTS>-latest` branch, keeps backward compatibility with the latest Yocto LTS as long as this is technically feasible.
-* `main-next` (temporary / rebased from `main`): Temporarily created to adapt `main` to the new Yocto stable release. This branch can be rebased against `main` by the maintainers. The life cycle of this branch is bounded to the [Release Process](release-process.md).
+* `main-next` (temporary / rebased from `main`): Temporarily created to adapt `main` to the new Yocto stable release. This branch can be rebased against `main` by the maintainers. The life cycle of this branch is bounded to the [Release Process](release-process).
 * `develop/feature/change` branches: Temporary branches where relevant changes are integrated. These branches can be rebased against `main` by the maintainers.
-* Release branches (`hardknott`, `honister`, `scarthgap`, `wrynose`, ...): Branches associated with a Yocto release. These branches are the result of the [Release Process](release-process.md). For LTS releases, the plain `<codename>` branch is stable and frozen, receiving only backported fixes.
+* Release branches (`hardknott`, `honister`, `scarthgap`, `wrynose`, ...): Branches associated with a Yocto release. These branches are the result of the [Release Process](release-process). For LTS releases, the plain `<codename>` branch is stable and frozen, receiving only backported fixes.
 * LTS rolling branches (`<codename>-latest`):
   * For the current Yocto LTS, `<codename>-latest` is a sync‑mirror of `main`, used as the CI and compatibility target for that LTS.
   * When a new LTS is branched, the previous `<codename>-latest` stops following `main`. By default, it is **frozen** and moves to patch‑only maintenance until the Yocto LTS reaches EOL.
   * At any given time, there is at most one `<codename>-latest` branch that actively follows `main`.
-  * **Extended rolling date:** when it is technically possible, maintainers can decide, case by case, to keep updating the previous `<codename>-latest` beyond that default, up to its Yocto EOL at most. The branch does not follow `main`; it receives backports from `main` of the newer versions of recipes, such as new WebKit versions. For example, `scarthgap-latest` receives these backports until 2028-04. See [Maintenance Policy](maintenance.md#extended-rolling-date).
+  * **Extended rolling date:** when it is technically possible, maintainers can decide, case by case, to keep updating the previous `<codename>-latest` beyond that default, up to its Yocto EOL at most. The branch does not follow `main`; it receives backports from `main` of the newer versions of recipes, such as new WebKit versions. For example, `scarthgap-latest` receives these backports until 2028-04. See [Maintenance Policy](maintenance#extended-rolling-date).
 * Non‑LTS release branches: We may create branches for non‑LTS Yocto releases for historical reasons, but they **do not** receive active maintenance beyond what maintainers can reasonably provide.
 
 ### Motivation for the `<codename>-latest` branches
@@ -54,7 +54,7 @@ Only one `<codename>-latest` branch follows `main` at a time; an `<old-LTS>-late
 
 ## Example histogram
 
-The example covers one full LTS-to-LTS cycle, from Scarthgap (5.0 LTS) to Wrynose (6.0 LTS). Dates and milestone names come from [Milestones](milestones.md). Walnascar and Whinlatter are left out (`~~~`); they follow the same cycle as Styhead, except that Whinlatter has no release branch.
+The example covers one full LTS-to-LTS cycle, from Scarthgap (5.0 LTS) to Wrynose (6.0 LTS). Dates and milestone names come from [Milestones](milestones). Walnascar and Whinlatter are left out (`~~~`); they follow the same cycle as Styhead, except that Whinlatter has no release branch.
 
 ```
                    2024-03     2024-04   2024-05           2024-09     2024-10         2025-05                 2026-03     2026-04   2026-05
@@ -91,7 +91,7 @@ scarthgap                        (B)--------------------------------------------
 * `(R)`: Yocto release.
 * `(B)`: branch created. `main-next` is created from `main` when the milestone starts, about one month before the Yocto release.
 * `(FFM)`: fast-forward merge into `main`: `main-next` once the adaptation passes CI, or a `develop/feature/change` branch.
-* `(<milestone>)`: milestone associated with the branch (see [Milestones](milestones.md)).
+* `(<milestone>)`: milestone associated with the branch (see [Milestones](milestones)).
 * `---`: frozen branch that only receives backported fixes (LTS `<codename>`), or a frozen `<LTS>-latest` in patch-only maintenance.
 * `===`: `<LTS>-latest` branch acting as a sync-mirror of `main`. At most one branch follows `main` at any given time.
 * `***`: `<old-LTS>-latest` with an extended rolling date. It does not follow `main`, but receives backports of newer recipe versions from `main`.
@@ -102,5 +102,5 @@ scarthgap                        (B)--------------------------------------------
 * `~~~`: releases left out of the example.
 
 
-See also: [Milestones](milestones.md), [Release Process](release-process.md), [Maintenance Policy](maintenance.md).
+See also: [Milestones](milestones), [Release Process](release-process), [Maintenance Policy](maintenance).
 

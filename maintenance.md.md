@@ -1,0 +1,56 @@
+# Maintenance Policy
+
+This page describes which `meta-webkit` branches receive fixes and updates, what kind of changes each one accepts, and for how long. It helps users decide which branch they can rely on, and helps maintainers decide where to spend their effort.
+
+Maintenance follows the Yocto Project support windows: LTS branches are actively maintained until the Yocto EOL of their release, while non‑LTS branches are best effort only.
+
+See [Milestones](milestones.md) for the EOL date of each release, [Branches](branches.md) for what each branch is for, and [Release Process](release-process.md) for when branches are created and frozen.
+
+## Principles
+
+* Decision making for maintenance prioritizes Yocto **LTS** branches.
+* Active maintenance is provided only for branches associated with a Yocto LTS release that is still within the Yocto Project support window: `<LTS>` and `<LTS>-latest`.
+* Once Yocto declares a release EOL, its milestones are closed and its branches become best effort or archived.
+* Non‑LTS branches do not have guaranteed active maintenance. They may receive occasional fixes on a best‑effort basis, but they are primarily kept for history and bisectability.
+
+## What each branch receives
+
+| Branch | Maintenance | Accepted changes | Until |
+| ------ | ----------- | ---------------- | ----- |
+| `main` | Active development, covered by CI | All changes. New WebKit versions land here first. | Always |
+| `main-next` | Temporary | Adaptations for the upcoming Yocto release | Fast-forward-merged into `main` when the Yocto release is published |
+| `develop/feature/change` | Temporary | The change it was created for | Merged into `main` |
+| `<LTS>-latest` (active) | Active, covered by CI | Everything that lands in `main`, since it is a sync‑mirror of `main`: the latest stable WebKit that still supports that Yocto LTS (toolchain and dependency constraints apply) | The next LTS's `-latest` branch is created, then frozen (next row) |
+| `<old-LTS>-latest` (frozen) | Active, patch‑only | Fixes on top of the last WebKit version synced from `main`. No new WebKit versions. | Yocto EOL of the LTS |
+| `<LTS>` | Active, frozen | Backported fixes only, critical fixes first. No new WebKit versions. | Yocto EOL of the LTS |
+| Non‑LTS `<release>` | Best effort | Occasional fixes, if maintainers can provide them. The branch may not exist (for example, there is no `whinlatter` branch). | Yocto EOL of the release, then archived |
+
+## Where WebKit updates land
+
+Updates to WebKit recipes are prioritized in this order:
+
+1. `main` and the active `<LTS>-latest` branch, which are kept synchronized and covered by CI.
+2. The plain `<LTS>` branches, for critical fixes.
+3. The frozen `<old-LTS>-latest` branch, for patches on top of its last WebKit version.
+
+## Supported Yocto releases on `main`
+
+`main` targets the upcoming Yocto release and stays compatible with the current stable release and, through the active `<LTS>-latest` branch, with the current Yocto LTS. `LAYERSERIES_COMPAT` in `conf/layer.conf` lists only those releases; it is updated during each [Release Process](release-process.md).
+
+Due to upstream constraints (for example, WebKit versions that require newer compilers and drop support for older GCC releases), some older Yocto releases cannot be supported indefinitely. When this happens, affected releases are removed from `LAYERSERIES_COMPAT` and kept only in their historical branches.
+
+## Current status
+
+As of 2026-09, from the dates in [Milestones](milestones.md):
+
+| Branch | Status | Until |
+| ------ | ------ | ----- |
+| `main` | Targets Blacksail (6.1, planned 2026-10); compatible with Wrynose | Always |
+| `wrynose-latest` | Active LTS rolling branch, sync‑mirror of `main` | Next LTS (planned 2028-04) |
+| `wrynose` | Active LTS, frozen, backports only | 2030-04 |
+| `scarthgap-latest` | Frozen since 2026-05, patch‑only | 2028-04 |
+| `scarthgap` | Active LTS, frozen, backports only | 2028-04 |
+| `kirkstone`, `dunfell` | Yocto EOL (~2026-04 and 2024-05); best effort or archived | Ended |
+| Non‑LTS branches (`gatesgarth` … `walnascar`) | Yocto EOL; archived | Ended |
+
+See also: [Branches](branches.md) for the branch layout and the motivation for the `<codename>-latest` branches.

@@ -1,7 +1,6 @@
 # Release Process
 
 > [!NOTE]
-> **TL;DR**
 >
 > For every Yocto release (twice a year, April and October), maintainers go through three phases:
 >

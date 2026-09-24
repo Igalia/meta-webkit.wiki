@@ -1,7 +1,6 @@
 # Branches and branch policies
 
 > [!NOTE]
-> **TL;DR: which branch should I use?**
 >
 > * Latest WebKit on a Yocto LTS: use `<LTS>-latest`, for example `wrynose-latest`.
 > * Frozen WebKit with backported fixes only on a Yocto LTS: use `<LTS>`, for example `wrynose`.

@@ -1,7 +1,6 @@
 # Milestones
 
 > [!NOTE]
-> **TL;DR**
 >
 > * Every Yocto release has a milestone named `<YYYYMM>_<version>_<codename>`, for example `202604_6.0_wrynose`. LTS releases also get a `-latest` milestone, for example `202604_6.0_wrynose-latest`.
 > * A `<release>` milestone starts about **one month before** the Yocto release, to adapt `main` to it. A `-latest` milestone starts about **one month after**, to track the LTS rolling branch.

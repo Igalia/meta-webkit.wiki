@@ -1,7 +1,6 @@
 # Maintenance Policy
 
 > [!NOTE]
-> **TL;DR**
 >
 > * Only **LTS** branches are actively maintained, until the Yocto EOL of their release. Non‑LTS branches are best effort only.
 > * Each LTS has two branches: `<LTS>` (frozen, backported fixes only) and `<LTS>-latest` (newest WebKit that still builds on that LTS, mirrored from `main`).

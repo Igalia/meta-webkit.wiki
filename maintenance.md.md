@@ -20,16 +20,28 @@ See [Milestones](milestones.md) for the EOL date of each release, [Branches](bra
 | `main` | Active development, covered by CI | All changes. New WebKit versions land here first. | Always |
 | `main-next` | Temporary | Adaptations for the upcoming Yocto release | Fast-forward-merged into `main` when the Yocto release is published |
 | `develop/feature/change` | Temporary | The change it was created for | Merged into `main` |
-| `<LTS>-latest` (active) | Active, covered by CI | Everything that lands in `main`, since it is a sync‑mirror of `main`: the latest stable WebKit that still supports that Yocto LTS (toolchain and dependency constraints apply) | The next LTS's `-latest` branch is created, then frozen (next row) |
-| `<old-LTS>-latest` (frozen) | Active, patch‑only | Fixes on top of the last WebKit version synced from `main`. No new WebKit versions. | Yocto EOL of the LTS |
+| `<LTS>-latest` (active) | Active, covered by CI | Everything that lands in `main`, since it is a sync‑mirror of `main`: the latest stable WebKit that still supports that Yocto LTS (toolchain and dependency constraints apply) | The next LTS's `-latest` branch is created. Then it stops following `main` (next row). |
+| `<old-LTS>-latest` (no longer follows `main`) | Active, patch‑only by default | Fixes on top of the last WebKit version synced from `main`. No new WebKit versions, unless an [extended rolling date](#extended-rolling-date) was decided: then it also receives backports of newer recipe versions from `main` until that date. | Yocto EOL of the LTS |
 | `<LTS>` | Active, frozen | Backported fixes only, critical fixes first. No new WebKit versions. | Yocto EOL of the LTS |
 | Non‑LTS `<release>` | Best effort | Occasional fixes, if maintainers can provide them. The branch may not exist (for example, there is no `whinlatter` branch). | Yocto EOL of the release, then archived |
+
+## Extended rolling date
+
+When a new LTS arrives, the previous `<old-LTS>-latest` branch stops following `main`: it is no longer a sync‑mirror, and only one `<LTS>-latest` branch follows `main` at a time. By default, it is also frozen and moves to patch‑only maintenance.
+
+When it is technically possible, maintainers can decide, **case by case**, to extend the rolling date of `<old-LTS>-latest` beyond that default, up to its Yocto EOL at most. During the extension:
+
+* `<old-LTS>-latest` does **not** follow `main`. Instead, it receives **backports from `main`** of the newer versions of recipes (for example, new WebKit versions), adapted to the old LTS when needed.
+* `main` does not need to support the old LTS: `LAYERSERIES_COMPAT` on `main` still lists only the upcoming release, the current stable release and the current LTS.
+* The extension ends early if upstream constraints make the old LTS impossible to support (for example, a WebKit version that requires a newer GCC than the one the old LTS ships). The branch then moves to patch‑only maintenance as usual.
+
+The decision and the new date are recorded in the **Follows `main` Until** column of [Milestones](milestones.md), marked `(extended)`, and in the [Current status](#current-status) table below.
 
 ## Where WebKit updates land
 
 Updates to WebKit recipes are prioritized in this order:
 
-1. `main` and the active `<LTS>-latest` branch, which are kept synchronized and covered by CI.
+1. `main` and the active `<LTS>-latest` branch, which are kept synchronized and covered by CI. An `<old-LTS>-latest` with an extended rolling date receives backports of these updates.
 2. The plain `<LTS>` branches, for critical fixes.
 3. The frozen `<old-LTS>-latest` branch, for patches on top of its last WebKit version.
 
@@ -48,7 +60,7 @@ As of 2026-09, from the dates in [Milestones](milestones.md):
 | `main` | Targets Blacksail (6.1, planned 2026-10); compatible with Wrynose | Always |
 | `wrynose-latest` | Active LTS rolling branch, sync‑mirror of `main` | Next LTS (planned 2028-04) |
 | `wrynose` | Active LTS, frozen, backports only | 2030-04 |
-| `scarthgap-latest` | Frozen since 2026-05, patch‑only | 2028-04 |
+| `scarthgap-latest` | No longer follows `main` since 2026-05. Extended rolling date: instead of being frozen, it receives backports of newer recipe versions from `main` until the Scarthgap EOL. | 2028-04 |
 | `scarthgap` | Active LTS, frozen, backports only | 2028-04 |
 | `kirkstone`, `dunfell` | Yocto EOL (~2026-04 and 2024-05); best effort or archived | Ended |
 | Non‑LTS branches (`gatesgarth` … `walnascar`) | Yocto EOL; archived | Ended |

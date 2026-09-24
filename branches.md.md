@@ -26,8 +26,9 @@ In short:
 * Release branches (`hardknott`, `honister`, `scarthgap`, `wrynose`, ...): Branches associated with a Yocto release. These branches are the result of the [Release Process](release-process.md). For LTS releases, the plain `<codename>` branch is stable and frozen, receiving only backported fixes.
 * LTS rolling branches (`<codename>-latest`):
   * For the current Yocto LTS, `<codename>-latest` is a sync‑mirror of `main`, used as the CI and compatibility target for that LTS.
-  * When a new LTS is branched, the previous `<codename>-latest` is **frozen** and moves to patch‑only maintenance until the Yocto LTS reaches EOL.
+  * When a new LTS is branched, the previous `<codename>-latest` stops following `main`. By default, it is **frozen** and moves to patch‑only maintenance until the Yocto LTS reaches EOL.
   * At any given time, there is at most one `<codename>-latest` branch that actively follows `main`.
+  * **Extended rolling date:** when it is technically possible, maintainers can decide, case by case, to keep updating the previous `<codename>-latest` beyond that default, up to its Yocto EOL at most. The branch does not follow `main`; it receives backports from `main` of the newer versions of recipes, such as new WebKit versions. For example, `scarthgap-latest` receives these backports until 2028-04. See [Maintenance Policy](maintenance.md#extended-rolling-date).
 * Non‑LTS release branches: We may create branches for non‑LTS Yocto releases for historical reasons, but they **do not** receive active maintenance beyond what maintainers can reasonably provide.
 
 ### Motivation for the `<codename>-latest` branches
@@ -45,9 +46,9 @@ For each Yocto LTS, users can choose:
 | ------ | -------------- | ---------------- | ----------- |
 | `<LTS>` | Version at the time of the LTS release | Backported fixes only, until the Yocto EOL | You need the fewest possible changes. |
 | `<LTS>-latest` (current LTS) | Latest stable WebKit that still builds on that LTS | Everything that lands in `main`, since it is a sync‑mirror of `main` | You want new WebKit releases and fixes without leaving your LTS. |
-| `<old-LTS>-latest` (after the next LTS arrives) | Last version synced from `main` before the freeze | Patches only, until the Yocto EOL | You stay on the older LTS and want the newest WebKit it got. |
+| `<old-LTS>-latest` (after the next LTS arrives) | Last version synced from `main` before the freeze. With an extended rolling date, it keeps getting newer versions backported from `main` until that date. | Patches only, until the Yocto EOL | You stay on the older LTS and want the newest WebKit it got. |
 
-Only one `<codename>-latest` branch follows `main` at a time. This keeps the support matrix small: `main` and the active `<LTS>-latest` are built and tested together in CI, instead of an ever-growing set of Yocto and WebKit combinations.
+Only one `<codename>-latest` branch follows `main` at a time; an `<old-LTS>-latest` with an extended rolling date gets backports instead. This keeps the support matrix small: `main` and the active `<LTS>-latest` are built and tested together in CI, instead of an ever-growing set of Yocto and WebKit combinations.
 
 ## Example histogram
 
@@ -78,8 +79,8 @@ wrynose                           |         |                             |     
 styhead                           |         |                            (B)..............x
                                   |         |                            (202410_5.1_styhead): best effort, EOL 2025-05
                                   |         |
-scarthgap-latest                  |        (B)=========================================================================================(F)------------------>
-                                  |        (202404_5.0_scarthgap-latest): follows main until 2026-05, then frozen (patch-only), EOL 2028-04
+scarthgap-latest                  |        (B)=========================================================================================(E)******************>
+                                  |        (202404_5.0_scarthgap-latest): follows main until 2026-05, then backports from main until its EOL, 2028-04
                                   |
 scarthgap                        (B)------------------------------------------------------------------------------------------------------------------------>
                                  (202404_5.0_scarthgap): frozen, backports only, EOL 2028-04
@@ -91,11 +92,13 @@ scarthgap                        (B)--------------------------------------------
 * `(<milestone>)`: milestone associated with the branch (see [Milestones](milestones.md)).
 * `---`: frozen branch that only receives backported fixes (LTS `<codename>`), or a frozen `<LTS>-latest` in patch-only maintenance.
 * `===`: `<LTS>-latest` branch acting as a sync-mirror of `main`. At most one branch follows `main` at any given time.
+* `***`: `<old-LTS>-latest` with an extended rolling date. It does not follow `main`, but receives backports of newer recipe versions from `main`.
 * `...`: non-LTS release branch, best-effort maintenance only.
-* `(F)`: `<old-LTS>-latest` is frozen when `<new-LTS>-latest` starts, and moves to patch-only maintenance.
+* `(E)`: `<old-LTS>-latest` stops following `main`, when `<new-LTS>-latest` starts. By default the branch is frozen here and moves to patch-only maintenance. In this example `scarthgap-latest` has an extended rolling date, so it receives backports from `main` until its EOL.
 * `x`: Yocto EOL of the release; the branch is archived.
 * `>`: the branch continues beyond.
 * `~~~`: releases left out of the example.
 
 
 See also: [Milestones](milestones.md), [Release Process](release-process.md), [Maintenance Policy](maintenance.md).
+

@@ -8,23 +8,17 @@
 >
 > Only one `<LTS>-latest` follows `main` at a time. When a new LTS arrives, the old one becomes patch‑only, or receives backports from `main` if its rolling date is extended. Non‑LTS release branches are best effort only.
 
-The `meta-webkit` layer tries to keep aligned the development cycle with the Yocto Project. This page describes the branches of the `meta-webkit` layer: what each branch is for, how branches relate to Yocto Project releases, and how long they are maintained. It is useful both for users choosing which branch to build from and for maintainers following the [Release Process](release-process.md)
+The `meta-webkit` layer tries to keep aligned the development cycle with the Yocto Project. This page describes the branches of the `meta-webkit` layer: what each branch is for, how branches relate to Yocto Project releases, and how long they are maintained. It is useful for choosing which branch to build from and for maintainers following the [Release Process](release-process.md).
 
 See [Milestones](milestones.md) for the dates of each release and branch, and [Maintenance Policy](maintenance.md) for what each branch receives.
 
 Some considerations to have in mind regarding how this layer is aligned with the Yocto Release:
 
-* `main` is always compatible with the current stable Yocto release as much as reasonably possible.
+* **`main` is always compatible with the current stable Yocto release** as much as reasonably possible.
 * A branch for the `main-stable` is created immediately once a new layer codename is available in the Yocto Poky `master` branch.
-* For each Yocto LTS release, we maintain two branches:
+* For each **Yocto LTS release, we maintain two branches**:
   * `<codename>`: stable, frozen branch that only receives backported fixes.
   * `<codename>-latest`: LTS “rolling” branch, following the latest stable WebKit that still supports that Yocto LTS and acting as a backward‑compatibility target for `main`.
-
-In short:
-
-* To use the latest WebKit on a Yocto LTS release, use `<LTS>-latest` (for example, `wrynose-latest`).
-* To stay on a frozen WebKit that only receives backported fixes on a Yocto LTS release, use `<LTS>` (for example, `wrynose`).
-* To work with the upcoming Yocto release, use `main`.
 
 ## Branches
 

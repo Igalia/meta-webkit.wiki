@@ -1,0 +1,101 @@
+# Branches and branch policies
+
+The `meta-webkit` layer tries to keep aligned the development cycle with the Yocto Project. This page describes the branches of the `meta-webkit` layer: what each branch is for, how branches relate to Yocto Project releases, and how long they are maintained. It is useful both for users choosing which branch to build from and for maintainers following the [Release Process](release-process.md)
+
+See [Milestones](milestones.md) for the dates of each release and branch, and [Maintenance Policy](maintenance.md) for what each branch receives.
+
+Some considerations to have in mind regarding how this layer is aligned with the Yocto Release:
+
+* `main` is always compatible with the current stable Yocto release as much as reasonably possible.
+* A branch for the `main-stable` is created immediately once a new layer codename is available in the Yocto Poky `master` branch.
+* For each Yocto LTS release, we maintain two branches:
+  * `<codename>`: stable, frozen branch that only receives backported fixes.
+  * `<codename>-latest`: LTS “rolling” branch, following the latest stable WebKit that still supports that Yocto LTS and acting as a backward‑compatibility target for `main`.
+
+In short:
+
+* To use the latest WebKit on a Yocto LTS release, use `<LTS>-latest` (for example, `wrynose-latest`).
+* To stay on a frozen WebKit that only receives backported fixes on a Yocto LTS release, use `<LTS>` (for example, `wrynose`).
+* To work with the upcoming Yocto release, use `main`.
+
+## Branches
+
+* `main`: The default branch. It tracks the current development, targets the next Yocto stable release and, via the current `<LTS>-latest` branch, keeps backward compatibility with the latest Yocto LTS as long as this is technically feasible.
+* `main-next` (temporary / rebased from `main`): Temporarily created to adapt `main` to the new Yocto stable release. This branch can be rebased against `main` by the maintainers. The life cycle of this branch is bounded to the [Release Process](release-process.md).
+* `develop/feature/change` branches: Temporary branches where relevant changes are integrated. These branches can be rebased against `main` by the maintainers.
+* Release branches (`hardknott`, `honister`, `scarthgap`, `wrynose`, ...): Branches associated with a Yocto release. These branches are the result of the [Release Process](release-process.md). For LTS releases, the plain `<codename>` branch is stable and frozen, receiving only backported fixes.
+* LTS rolling branches (`<codename>-latest`):
+  * For the current Yocto LTS, `<codename>-latest` is a sync‑mirror of `main`, used as the CI and compatibility target for that LTS.
+  * When a new LTS is branched, the previous `<codename>-latest` is **frozen** and moves to patch‑only maintenance until the Yocto LTS reaches EOL.
+  * At any given time, there is at most one `<codename>-latest` branch that actively follows `main`.
+* Non‑LTS release branches: We may create branches for non‑LTS Yocto releases for historical reasons, but they **do not** receive active maintenance beyond what maintainers can reasonably provide.
+
+### Motivation for the `<codename>-latest` branches
+
+Without `<codename>-latest`, a user on a Yocto LTS has two options, and neither is a good fit:
+
+* The plain `<LTS>` branch is stable, but it is frozen on the WebKit version available when the LTS was released and only gets backported fixes.
+* `main` has the latest WebKit, but it targets the *next* Yocto release. Its support for older releases can be dropped at any Release Process, for example when a new WebKit requires a GCC version the LTS does not ship.
+
+The main motivation for `<codename>-latest` is **to give users a stable, meaningful target branch per LTS instead of asking them to track `main` directly**: a clear "latest WebKit on this LTS" pointer.
+
+For each Yocto LTS, users can choose:
+
+| Branch | WebKit version | What it receives | Use it when |
+| ------ | -------------- | ---------------- | ----------- |
+| `<LTS>` | Version at the time of the LTS release | Backported fixes only, until the Yocto EOL | You need the fewest possible changes. |
+| `<LTS>-latest` (current LTS) | Latest stable WebKit that still builds on that LTS | Everything that lands in `main`, since it is a sync‑mirror of `main` | You want new WebKit releases and fixes without leaving your LTS. |
+| `<old-LTS>-latest` (after the next LTS arrives) | Last version synced from `main` before the freeze | Patches only, until the Yocto EOL | You stay on the older LTS and want the newest WebKit it got. |
+
+Only one `<codename>-latest` branch follows `main` at a time. This keeps the support matrix small: `main` and the active `<LTS>-latest` are built and tested together in CI, instead of an ever-growing set of Yocto and WebKit combinations.
+
+## Example histogram
+
+The example covers one full LTS-to-LTS cycle, from Scarthgap (5.0 LTS) to Wrynose (6.0 LTS). Dates and milestone names come from [Milestones](milestones.md). Walnascar and Whinlatter are left out (`~~~`); they follow the same cycle as Styhead, except that Whinlatter has no release branch.
+
+```
+                   2024-03     2024-04   2024-05           2024-09     2024-10         2025-05                 2026-03     2026-04   2026-05
+time              ----+-----------+---------+-----------------+-----------+---------------+----~~~~~~~~~~~~~~-----+-----------+---------+-------------------->
+                                                                                                walnascar,
+                          scarthgap 5.0 LTS                          styhead 5.1                whinlatter             wrynose 6.0 LTS
+Yocto             ---------------(R)-------------------------------------(R)-------------------~~~~~~~~~~~~~~----------------(R)----------------------------->
+
+           (202404_5.0_scarthgap)                   (202410_5.1_styhead)                                (202604_6.0_wrynose)
+                      |                                       |                                                   |
+main-next            (B)----------+                          (B)----------+                                      (B)----------+
+                      |           |                           |           |                                       |           |
+                      |           |   develop/feature/change  |           |                                       |           |
+                      |           |         (B)---------+     |           |                                       |           |
+                      |           |          |          |     |           |                                       |           |
+main              ----+---------(FFM)--------+--------(FFM)---+---------(FFM)------------------~~~~~~~~~~~~~~-----+---------(FFM)---------------------------->
+                                  |         |                             |                                                   |         |
+wrynose-latest                    |         |                             |                                                   |        (B)==================>
+                                  |         |                             |                                                   |        (202604_6.0_wrynose-latest): follows main
+                                  |         |                             |                                                   |
+wrynose                           |         |                             |                                                  (B)---------------------------->
+                                  |         |                             |                                                  (202604_6.0_wrynose): frozen, backports only, EOL 2030-04
+                                  |         |                             |
+styhead                           |         |                            (B)..............x
+                                  |         |                            (202410_5.1_styhead): best effort, EOL 2025-05
+                                  |         |
+scarthgap-latest                  |        (B)=========================================================================================(F)------------------>
+                                  |        (202404_5.0_scarthgap-latest): follows main until 2026-05, then frozen (patch-only), EOL 2028-04
+                                  |
+scarthgap                        (B)------------------------------------------------------------------------------------------------------------------------>
+                                 (202404_5.0_scarthgap): frozen, backports only, EOL 2028-04
+```
+
+* `(R)`: Yocto release.
+* `(B)`: branch created. `main-next` is created from `main` when the milestone starts, about one month before the Yocto release.
+* `(FFM)`: fast-forward merge into `main`: `main-next` once the adaptation passes CI, or a `develop/feature/change` branch.
+* `(<milestone>)`: milestone associated with the branch (see [Milestones](milestones.md)).
+* `---`: frozen branch that only receives backported fixes (LTS `<codename>`), or a frozen `<LTS>-latest` in patch-only maintenance.
+* `===`: `<LTS>-latest` branch acting as a sync-mirror of `main`. At most one branch follows `main` at any given time.
+* `...`: non-LTS release branch, best-effort maintenance only.
+* `(F)`: `<old-LTS>-latest` is frozen when `<new-LTS>-latest` starts, and moves to patch-only maintenance.
+* `x`: Yocto EOL of the release; the branch is archived.
+* `>`: the branch continues beyond.
+* `~~~`: releases left out of the example.
+
+
+See also: [Milestones](milestones.md), [Release Process](release-process.md), [Maintenance Policy](maintenance.md).

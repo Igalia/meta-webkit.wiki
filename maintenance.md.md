@@ -1,5 +1,13 @@
 # Maintenance Policy
 
+> [!NOTE]
+> **TL;DR**
+>
+> * Only **LTS** branches are actively maintained, until the Yocto EOL of their release. Non‑LTS branches are best effort only.
+> * Each LTS has two branches: `<LTS>` (frozen, backported fixes only) and `<LTS>-latest` (newest WebKit that still builds on that LTS, mirrored from `main`).
+> * When the next LTS arrives, the old `<LTS>-latest` stops following `main` and becomes patch‑only. Case by case, maintainers can extend it: it then keeps receiving newer recipe versions **backported** from `main`, up to its EOL at most.
+> * New WebKit versions land first in `main` and the active `<LTS>-latest`.
+
 This page describes which `meta-webkit` branches receive fixes and updates, what kind of changes each one accepts, and for how long. It helps users decide which branch they can rely on, and helps maintainers decide where to spend their effort.
 
 Maintenance follows the Yocto Project support windows: LTS branches are actively maintained until the Yocto EOL of their release, while non‑LTS branches are best effort only.

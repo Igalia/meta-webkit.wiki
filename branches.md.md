@@ -1,5 +1,14 @@
 # Branches and branch policies
 
+> [!NOTE]
+> **TL;DR: which branch should I use?**
+>
+> * Latest WebKit on a Yocto LTS: use `<LTS>-latest`, for example `wrynose-latest`.
+> * Frozen WebKit with backported fixes only on a Yocto LTS: use `<LTS>`, for example `wrynose`.
+> * Upcoming Yocto release: use `main`. It targets the next Yocto release and stays compatible with the current stable release and the current LTS.
+>
+> Only one `<LTS>-latest` follows `main` at a time. When a new LTS arrives, the old one becomes patch‑only, or receives backports from `main` if its rolling date is extended. Non‑LTS release branches are best effort only.
+
 The `meta-webkit` layer tries to keep aligned the development cycle with the Yocto Project. This page describes the branches of the `meta-webkit` layer: what each branch is for, how branches relate to Yocto Project releases, and how long they are maintained. It is useful both for users choosing which branch to build from and for maintainers following the [Release Process](release-process.md)
 
 See [Milestones](milestones.md) for the dates of each release and branch, and [Maintenance Policy](maintenance.md) for what each branch receives.

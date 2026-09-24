@@ -1,5 +1,16 @@
 # Release Process
 
+> [!NOTE]
+> **TL;DR**
+>
+> For every Yocto release (twice a year, April and October), maintainers go through three phases:
+>
+> 1. **Prepare**, about one month before the release: create the milestone, create `main-next` from `main`, and adapt the layer in a Pull Request (`LAYERSERIES_COMPAT` lists the upcoming release and the current LTS; CI uses the new release name).
+> 2. **Release**, when Yocto publishes it: fast-forward-merge `main-next` into `main` and create the release branch (frozen for an LTS, optional and best effort for a non‑LTS).
+> 3. **LTS handover**, only for LTS releases, about one month after: create `<LTS>-latest` as a mirror of `main`. The old `<LTS>-latest` stops following `main` and becomes patch‑only, or receives backports if its rolling date is extended.
+>
+> When a release reaches its Yocto EOL, its milestones are closed.
+
 This page covers adapting `main` to the upcoming release, creating the release branches and, for LTS releases, handing over the rolling `<LTS>-latest` branch. See [Branches](branches.md) for what each branch is for, [Milestones](milestones.md) for the milestone names and dates of each release, and [Maintenance Policy](maintenance.md) for what each branch receives afterwards.
 
 The [Yocto Project does two releases](https://wiki.yoctoproject.org/wiki/Releases) per year (usually **April** and **October**). Every two years, the April release is an LTS (Dunfell, Kirkstone, Scarthgap, Wrynose).

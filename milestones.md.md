@@ -1,5 +1,12 @@
 # Milestones
 
+> [!NOTE]
+> **TL;DR**
+>
+> * Every Yocto release has a milestone named `<YYYYMM>_<version>_<codename>`, for example `202604_6.0_wrynose`. LTS releases also get a `-latest` milestone, for example `202604_6.0_wrynose-latest`.
+> * A `<release>` milestone starts about **one month before** the Yocto release, to adapt `main` to it. A `-latest` milestone starts about **one month after**, to track the LTS rolling branch.
+> * Milestones end at the **Yocto EOL** of their release. Development always happens on `main`; each release then has its own maintenance branch (non‑LTS ones are best effort only).
+
 These milestones are intended for `meta-webkit` developers and maintainers. They drive the layer's internal release cycle, from adapting `main` to an upcoming Yocto release to maintaining the layer once that release is published, and they define the maintenance life cycle of each release branch until the Yocto release reaches its EOL.
 
 Each `meta-webkit` milestone tracks a Yocto Project release. See [Release Process](release-process.md) for when milestones are created and closed, [Branches](branches.md) for the associated branches and [Maintenance Policy](maintenance.md) for what is maintained and for how long.

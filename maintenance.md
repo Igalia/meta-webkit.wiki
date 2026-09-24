@@ -11,7 +11,7 @@ This page describes which `meta-webkit` branches receive fixes and updates, what
 
 Maintenance follows the Yocto Project support windows: LTS branches are actively maintained until the Yocto EOL of their release, while non‑LTS branches are best effort only.
 
-See [Milestones](milestones.md) for the EOL date of each release, [Branches](branches.md) for what each branch is for, and [Release Process](release-process.md) for when branches are created and frozen.
+See [Milestones](milestones) for the EOL date of each release, [Branches](branches) for what each branch is for, and [Release Process](release-process) for when branches are created and frozen.
 
 ## Principles
 
@@ -42,7 +42,7 @@ When it is technically possible, maintainers can decide, **case by case**, to ex
 * `main` does not need to support the old LTS: `LAYERSERIES_COMPAT` on `main` still lists only the upcoming release, the current stable release and the current LTS.
 * The extension ends early if upstream constraints make the old LTS impossible to support (for example, a WebKit version that requires a newer GCC than the one the old LTS ships). The branch then moves to patch‑only maintenance as usual.
 
-The decision and the new date are recorded in the **Follows `main` Until** column of [Milestones](milestones.md), marked `(extended)`, and in the [Current status](#current-status) table below.
+The decision and the new date are recorded in the **Follows `main` Until** column of [Milestones](milestones), marked `(extended)`, and in the [Current status](#current-status) table below.
 
 ## Where WebKit updates land
 
@@ -54,13 +54,13 @@ Updates to WebKit recipes are prioritized in this order:
 
 ## Supported Yocto releases on `main`
 
-`main` targets the upcoming Yocto release and stays compatible with the current stable release and, through the active `<LTS>-latest` branch, with the current Yocto LTS. `LAYERSERIES_COMPAT` in `conf/layer.conf` lists only those releases; it is updated during each [Release Process](release-process.md).
+`main` targets the upcoming Yocto release and stays compatible with the current stable release and, through the active `<LTS>-latest` branch, with the current Yocto LTS. `LAYERSERIES_COMPAT` in `conf/layer.conf` lists only those releases; it is updated during each [Release Process](release-process).
 
 Due to upstream constraints (for example, WebKit versions that require newer compilers and drop support for older GCC releases), some older Yocto releases cannot be supported indefinitely. When this happens, affected releases are removed from `LAYERSERIES_COMPAT` and kept only in their historical branches.
 
 ## Current status
 
-As of 2026-09, from the dates in [Milestones](milestones.md):
+As of 2026-09, from the dates in [Milestones](milestones):
 
 | Branch | Status | Until |
 | ------ | ------ | ----- |

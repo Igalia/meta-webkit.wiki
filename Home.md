@@ -8,8 +8,8 @@ This layer is aligned with Yocto Project releases. This pages descrive which bra
 
 * [Branches and branch policies](branches.md): what each branch is for and which one to build from.
 * [Maintenance Policy](maintenance.md): what each branch receives maintenance and for how long.
-* [Release Process](release-process.md): the maintainer checklist for each new Yocto release (_for developers_).
-* [Milestones](milestones.md): milestone names and dates for each Yocto release (_for developers_).
+* [Release Process](release-process.md): the maintainer checklist for each new Yocto release (_for maintainers).
+* [Milestones](milestones.md): milestone names and dates for each Yocto release (_for maintainers).
 
 Check [[About--milestones,-branch-policies-and-the-release-cycle]]
 

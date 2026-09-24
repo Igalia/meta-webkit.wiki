@@ -4,7 +4,7 @@
 >
 > * Every Yocto release the layer supports has a milestone named `<YYYYMM>_<version>_<codename>`, for example `202604_6.0_wrynose`. LTS releases also get a `-latest` milestone, for example `202604_6.0_wrynose-latest`.
 > * A `<release>` milestone starts about **one month before** the Yocto release, to adapt `main` to it. A `-latest` milestone starts about **one month after**, to track the LTS rolling branch.
-> * The maintainers decide whether each new Yocto release is supported; a skipped intermediate release gets no milestone.
+> * The maintainers decide whether each new Yocto release is supported; **a skipped intermediate release gets no milestone**.
 > * Milestones end at the **Yocto EOL** of their release. Development always happens on `main`; each release then has its own maintenance branch (non‑LTS ones are best effort only).
 
 These milestones are intended for `meta-webkit` developers and maintainers. They drive the layer's internal release cycle, from adapting `main` to an upcoming Yocto release to maintaining the layer once that release is published, and they define the maintenance life cycle of each release branch until the Yocto release reaches its EOL.

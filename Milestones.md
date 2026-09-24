@@ -2,13 +2,14 @@
 
 > [!NOTE]
 >
-> * Every Yocto release has a milestone named `<YYYYMM>_<version>_<codename>`, for example `202604_6.0_wrynose`. LTS releases also get a `-latest` milestone, for example `202604_6.0_wrynose-latest`.
+> * Every Yocto release the layer supports has a milestone named `<YYYYMM>_<version>_<codename>`, for example `202604_6.0_wrynose`. LTS releases also get a `-latest` milestone, for example `202604_6.0_wrynose-latest`.
 > * A `<release>` milestone starts about **one month before** the Yocto release, to adapt `main` to it. A `-latest` milestone starts about **one month after**, to track the LTS rolling branch.
+> * The maintainers decide whether each new Yocto release is supported; a skipped intermediate release gets no milestone.
 > * Milestones end at the **Yocto EOL** of their release. Development always happens on `main`; each release then has its own maintenance branch (non‑LTS ones are best effort only).
 
 These milestones are intended for `meta-webkit` developers and maintainers. They drive the layer's internal release cycle, from adapting `main` to an upcoming Yocto release to maintaining the layer once that release is published, and they define the maintenance life cycle of each release branch until the Yocto release reaches its EOL.
 
-Each `meta-webkit` milestone tracks a Yocto Project release. See [Release Process](release-process) for when milestones are created and closed, [Branches](branches) for the associated branches and [Maintenance Policy](maintenance) for what is maintained and for how long.
+Each `meta-webkit` milestone tracks a Yocto Project release that the layer supports. The maintainers decide, release by release, whether a new Yocto release is supported; an intermediate (non‑LTS) release can be skipped, and then it has no milestone and no row in the table below. See [Release Process](release-process) for when milestones are created and closed, [Branches](branches) for the associated branches and [Maintenance Policy](maintenance) for what is maintained and for how long.
 
 Schema: `<Year&Month yocto release date>_<yocto release number>_<yocto release name>[-latest][_r<number of iteration>]`
 
@@ -53,5 +54,5 @@ Schema: `<Year&Month yocto release date>_<yocto release number>_<yocto release n
   * `<release>` milestones: the `<release>` release branch. For LTS releases it is a stable, frozen branch that receives backported fixes.
   * `(best effort)`: non‑LTS release branch. It is kept for history and bisectability, with no active maintenance (see [Maintenance Policy](maintenance)).
   * `<release>-latest` milestones (LTS only): the `<release>-latest` rolling branch.
-  * `no date`: there is no such branch in the layer, either because it was never created or because the release is not published yet.
+  * `no date`: there is no such branch in the layer, either because the maintainers decided not to create it or because the release is not published yet.
 * `~`: approximate date. The [Yocto Releases](https://wiki.yoctoproject.org/wiki/Releases) page marks the release as EOL without an exact date; the date shown is estimated from the last point release and the Yocto support policy.

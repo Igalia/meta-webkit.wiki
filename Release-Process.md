@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> For every Yocto release (twice a year, April and October), maintainers go through three phases:
+> For every Yocto release (twice a year, April and October), maintainers first **decide whether the layer supports it**; intermediate (non‑LTS) releases can be skipped. For a supported release, they go through three phases:
 >
 > 1. **Prepare**, about one month before the release: create the milestone, create `main-next` from `main`, and adapt the layer in a Pull Request (`LAYERSERIES_COMPAT` lists the upcoming release and the current LTS; CI uses the new release name).
 > 2. **Release**, when Yocto publishes it: fast-forward-merge `main-next` into `main` and create the release branch (frozen for an LTS, optional and best effort for a non‑LTS).
@@ -24,6 +24,8 @@ The process has three phases, which match the dates in [Milestones](milestones):
 
 The phase starts once the new release codename is available in Poky (`master` branch).
 
+0. **Decide whether the layer supports the new release.** This is a maintainers' decision, taken release by release. Intermediate (non‑LTS) releases can be ignored and directly not supported. If the release is skipped, stop here: there is no milestone, no `main-next`, no release branch, and `LAYERSERIES_COMPAT` is not changed; `main` goes on targeting the next Yocto release.
+
 1. Create the `<release>` milestone, following the schema `<Year&Month yocto release date>_<yocto release number>_<yocto release name>` (for example, `202604_6.0_wrynose`).
 2. Create the temporary `main-next` branch from `main`, and open a Pull Request from `main-next` to `main` to work on the adaptations needed for the upcoming release. `main-next` can be rebased against `main` by the maintainers while the work goes on.
 3. In the Pull Request, update the compatibility mark (`LAYERSERIES_COMPAT`) in `conf/layer.conf`:
@@ -37,7 +39,7 @@ The phase starts once the new release codename is available in Poky (`master` br
 5. Once the Yocto release is published and the Pull Request passes the CI tasks, integrate it in `main` (**fast-forward-merge**) and delete `main-next`.
 6. Create the `<release>` release branch from `main`:
    * **LTS release:** `<release>` is a stable, frozen branch that only receives backported fixes until the Yocto EOL.
-   * **Non‑LTS release:** creating the branch is optional. When created, it is kept for history and bisectability, with best-effort maintenance only (for example, there is no `whinlatter` branch).
+   * **Non‑LTS release:** creating the branch is optional, and the maintainers decide it case by case. When created, it is kept for history and bisectability, with best-effort maintenance only (for example, there is no `whinlatter` branch).
 
 ### 3. LTS handover (LTS releases only)
 

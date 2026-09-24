@@ -6,7 +6,7 @@
 > * Frozen WebKit with backported fixes only on a Yocto LTS: use `<LTS>`, for example `wrynose`.
 > * Upcoming Yocto release: use `main`. It targets the next Yocto release and stays compatible with the current stable release and the current LTS.
 >
-> Only one `<LTS>-latest` follows `main` at a time. When a new LTS arrives, the old one becomes patch‑only, or receives backports from `main` if its rolling date is extended. Non‑LTS release branches are best effort only.
+> Only one `<LTS>-latest` follows `main` at a time. When a new LTS arrives, the old one becomes patch‑only, or receives backports from `main` if its rolling date is extended. Non‑LTS release branches are best effort only, and the maintainers can decide not to support an intermediate release at all.
 
 The `meta-webkit` layer tries to keep aligned the development cycle with the Yocto Project. This page describes the branches of the `meta-webkit` layer: what each branch is for, how branches relate to Yocto Project releases, and how long they are maintained. It is useful for choosing which branch to build from and for maintainers following the [Release Process](release-process).
 
@@ -15,7 +15,7 @@ See [Milestones](milestones) for the dates of each release and branch, and [Main
 Some considerations to have in mind regarding how this layer is aligned with the Yocto Release:
 
 * **`main` is always compatible with the current stable Yocto release** as much as reasonably possible.
-* A branch for the `main-stable` is created immediately once a new layer codename is available in the Yocto Poky `master` branch.
+* Once a new release codename is available in the Yocto Poky `master` branch, the maintainers **decide whether the layer supports that release**. If it does, a temporary `main-next` branch is created to adapt `main` to it. Intermediate (non‑LTS) releases can be skipped: they get no adaptation, no milestone and no release branch.
 * For each **Yocto LTS release, we maintain two branches**:
   * `<codename>`: stable, frozen branch that only receives backported fixes.
   * `<codename>-latest`: LTS “rolling” branch, following the latest stable WebKit that still supports that Yocto LTS and acting as a backward‑compatibility target for `main`.
@@ -31,7 +31,7 @@ Some considerations to have in mind regarding how this layer is aligned with the
   * When a new LTS is branched, the previous `<codename>-latest` stops following `main`. By default, it is **frozen** and moves to patch‑only maintenance until the Yocto LTS reaches EOL.
   * At any given time, there is at most one `<codename>-latest` branch that actively follows `main`.
   * **Extended rolling date:** when it is technically possible, maintainers can decide, case by case, to keep updating the previous `<codename>-latest` beyond that default, up to its Yocto EOL at most. The branch does not follow `main`; it receives backports from `main` of the newer versions of recipes, such as new WebKit versions. For example, `scarthgap-latest` receives these backports until 2028-04. See [Maintenance Policy](maintenance#extended-rolling-date).
-* Non‑LTS release branches: We may create branches for non‑LTS Yocto releases for historical reasons, but they **do not** receive active maintenance beyond what maintainers can reasonably provide.
+* Non‑LTS release branches: The maintainers decide, for each non‑LTS Yocto release, whether it is supported and whether it gets a release branch (for example, Whinlatter was supported but has no branch). When created, these branches are kept for historical reasons and **do not** receive active maintenance beyond what maintainers can reasonably provide.
 
 ### Motivation for the `<codename>-latest` branches
 

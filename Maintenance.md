@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> * Only **LTS** branches are actively maintained, until the Yocto EOL of their release. Non‑LTS branches are best effort only.
+> * Only **LTS** branches are actively maintained, until the Yocto EOL of their release. Non‑LTS branches are best effort only, and the maintainers can decide not to support an intermediate release at all.
 > * Each LTS has two branches: `<LTS>` (frozen, backported fixes only) and `<LTS>-latest` (newest WebKit that still builds on that LTS, mirrored from `main`).
 > * When the next LTS arrives, the old `<LTS>-latest` stops following `main` and becomes patch‑only. Case by case, maintainers can extend it: it then keeps receiving newer recipe versions **backported** from `main`, up to its EOL at most.
 > * New WebKit versions land first in `main` and the active `<LTS>-latest`.
@@ -16,6 +16,7 @@ See [Milestones](milestones) for the EOL date of each release, [Branches](branch
 ## Principles
 
 * Decision making for maintenance prioritizes Yocto **LTS** branches.
+* The maintainers decide, release by release, whether the layer supports a new Yocto release and whether it gets a release branch. Intermediate (non‑LTS) releases can be skipped; a skipped release gets no milestone, no branch and no maintenance.
 * Active maintenance is provided only for branches associated with a Yocto LTS release that is still within the Yocto Project support window: `<LTS>` and `<LTS>-latest`.
 * Once Yocto declares a release EOL, its milestones are closed and its branches become best effort or archived.
 * Non‑LTS branches do not have guaranteed active maintenance. They may receive occasional fixes on a best‑effort basis, but they are primarily kept for history and bisectability.
@@ -30,7 +31,7 @@ See [Milestones](milestones) for the EOL date of each release, [Branches](branch
 | `<LTS>-latest` (active) | Active, covered by CI | Everything that lands in `main`, since it is a sync‑mirror of `main`: the latest stable WebKit that still supports that Yocto LTS (toolchain and dependency constraints apply) | The next LTS's `-latest` branch is created. Then it stops following `main` (next row). |
 | `<old-LTS>-latest` (no longer follows `main`) | Active, patch‑only by default | Fixes on top of the last WebKit version synced from `main`. No new WebKit versions, unless an [extended rolling date](#extended-rolling-date) was decided: then it also receives backports of newer recipe versions from `main` until that date. | Yocto EOL of the LTS |
 | `<LTS>` | Active, frozen | Backported fixes only, critical fixes first. No new WebKit versions. | Yocto EOL of the LTS |
-| Non‑LTS `<release>` | Best effort | Occasional fixes, if maintainers can provide them. The branch may not exist (for example, there is no `whinlatter` branch). | Yocto EOL of the release, then archived |
+| Non‑LTS `<release>` | Best effort | Occasional fixes, if maintainers can provide them. The branch exists only if the maintainers decided to create it (for example, there is no `whinlatter` branch). | Yocto EOL of the release, then archived |
 
 ## Extended rolling date
 

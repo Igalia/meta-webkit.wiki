@@ -6,7 +6,7 @@
 > * Frozen WebKit with backported fixes only on a Yocto LTS: use `<LTS>`, for example `wrynose`.
 > * Upcoming Yocto release: use `main`. It targets the next Yocto release and stays compatible with the current stable release and the current LTS.
 >
-> Only one `<LTS>-latest` follows `main` at a time. When a new LTS arrives, the old one becomes patch‑only, or receives backports from `main` if its rolling date is extended. Non‑LTS release branches are best effort only, and the maintainers can decide not to support an intermediate release at all.
+> Only one `<LTS>-latest` follows `main` at a time. When a new LTS arrives, the old one becomes patch‑only, or receives backports from `main` if its rolling date is extended. **Non‑LTS release branches are best effort only, and the maintainers can decide not to support an intermediate release at all**.
 
 The `meta-webkit` layer tries to keep aligned the development cycle with the Yocto Project. This page describes the branches of the `meta-webkit` layer: what each branch is for, how branches relate to Yocto Project releases, and how long they are maintained. It is useful for choosing which branch to build from and for maintainers following the [Release Process](release-process).
 
